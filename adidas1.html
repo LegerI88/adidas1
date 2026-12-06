@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienvenue chez adidas – CAP EPC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: énergique, vestiaire de sport, tutoiement, phrases courtes pour des élèves de CAP
+   IDEA: le dossier est un match : maillot de joueur, feuille de match, médailles, coach
+   PICTURE: un maillot qui affiche le statut de l'élève (Rookie → Légende) et son % comme numéro
+   COLOUR and TYPE: noir stade + blanc craie, vert terrain fluo et orange sifflet ; Anton titres, DM Sans texte
+   LAYOUT: bandeau noir lignes de piste + ticker ; colonne de travail + feuille de match collante ; tiroir docs */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f2ee,#101112);--ink:light-dark(#0d0d0e,#f2f2ee);--mut:light-dark(#575a60,#a9abb0);
+--card:light-dark(#ffffff,#1a1b1e);--line:light-dark(#0d0d0e,#45474d);--soft:light-dark(#e8e9e4,#25272b);
+--acc:#3dff8b;--hot:#ff5a1f;--te:light-dark(#1f5bff,#8ea8ff);--teS:light-dark(#e6edff,#1d2440);--dk:#0d0d0e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Anton,"Arial Narrow",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:.01em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.hero{background:#0d0d0e;color:#f2f2ee;padding:30px max(5vw,16px) 28px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:24px;align-items:center;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:auto -10% -40px -10%;height:150px;z-index:-1;background:repeating-linear-gradient(180deg,transparent 0 22px,#ffffff14 22px 25px);transform:perspective(300px) rotateX(55deg);transform-origin:bottom}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:420px;height:420px;border-radius:50%;z-index:-1;background:radial-gradient(circle,#3dff8b30,transparent 65%)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}.brand b{font:13px/1 Anton,Impact,sans-serif;letter-spacing:.08em;background:#f2f2ee;color:#0d0d0e;padding:6px 8px}.brand small{font-size:12px;font-weight:700;max-width:34ch;line-height:1.3;color:#c9cbc6}
+.hero .k{font-weight:800;font-size:13px;background:var(--acc);color:#0d0d0e;display:inline-block;padding:3px 10px;transform:rotate(-1.5deg)}
+.hero h1{font-size:clamp(44px,8vw,96px);margin:12px 0 8px;text-transform:uppercase;line-height:.95}
+.hero h1 span{color:var(--acc)}
+.hero p{margin:0 0 14px;font-size:17px;max-width:60ch;color:#e3e4df}
+.xp{background:#26282c;border:2px solid #f2f2ee;height:24px;overflow:hidden;position:relative;max-width:560px}
+.xp i{display:block;height:100%;width:0;background:repeating-linear-gradient(135deg,var(--acc) 0 12px,#22d873 12px 24px);transition:width .6s cubic-bezier(.3,1.6,.5,1)}
+.xp b{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;mix-blend-mode:difference;color:#fff}
+.medals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.med{width:34px;height:34px;display:grid;place-items:center;border:2px solid #f2f2ee55;border-radius:50%;font:13px Anton,Impact,sans-serif;color:#f2f2ee88;transition:transform .3s}
+.med.on{background:var(--acc);border-color:var(--acc);color:#0d0d0e;transform:rotate(-8deg) scale(1.08)}
+.shout{margin-top:12px!important;font-weight:800;font-size:18px!important;color:var(--acc)!important;min-height:28px}
+.hbtn{position:absolute;top:12px;right:12px;background:#f2f2ee1a;border:2px solid #f2f2ee66;color:#f2f2ee;border-radius:99px;padding:4px 12px;font-weight:800;font-size:13px;min-height:36px}
+.tagwrap{display:flex;justify-content:center}
+.tagwrap svg{width:min(250px,100%);height:auto;transform-origin:50% 10%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.hop{animation:bump .6s ease-out,sway 4s ease-in-out .6s infinite!important}
+@keyframes bump{30%{transform:rotate(-12deg) scale(1.06)}60%{transform:rotate(8deg)}100%{transform:rotate(0)}}
+.ticker{background:var(--acc);color:#0d0d0e;border-block:2px solid #0d0d0e;overflow:hidden;white-space:nowrap;font:20px/1 Anton,Impact,sans-serif;text-transform:uppercase;padding:9px 0}
+.ticker div{display:inline-block;animation:tick 60s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 90px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start}
+.card{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:20px;margin-bottom:22px;box-shadow:5px 5px 0 var(--line)}
+.card h2{font-size:30px;margin-bottom:10px;text-transform:uppercase}
+.id{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label.f span,.fl{display:block;font-weight:800;font-size:13px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+input[type=text],input[type=date],textarea,select{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:4px;background:var(--bg);min-height:44px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--acc);outline-offset:0;border-color:var(--ink)}
+.warn{background:var(--soft);border-left:6px solid var(--hot);padding:12px 14px;font-size:14px}
+.tag{display:inline-block;background:var(--hot);color:#fff;font-size:10.5px;font-weight:800;padding:1px 7px;vertical-align:middle;letter-spacing:.04em;transform:rotate(-2deg)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0}
+.tab{border:2px solid var(--line);background:var(--card);border-radius:4px;padding:8px 14px;font-weight:800;min-height:44px;text-transform:uppercase;font-size:14px;letter-spacing:.03em}
+.tab[aria-selected=true]{background:var(--ink);color:var(--acc);border-color:var(--ink)}
+.tab .ok{color:#14a85a}
+.tab[aria-selected=true] .ok{color:var(--acc)}
+.mtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.mtab{border:2px solid var(--line);background:var(--card);border-radius:4px;padding:6px 14px;font-weight:800;min-height:40px}
+.mtab[aria-current=true]{background:var(--pc);border-color:var(--pc);color:#fff}
+.aisle{display:inline-block;background:var(--pc,var(--hot));color:#fff;font-weight:800;padding:5px 16px 5px 12px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.mh h2{font-size:clamp(34px,5vw,54px);margin:10px 0 8px;text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;margin-bottom:16px}
+.meta span{border:2px solid var(--line);padding:3px 10px;font-weight:700}
+.sit{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:20px}
+.av{width:56px;height:56px;background:var(--pc);color:#fff;display:grid;place-items:center;font:24px Anton,Impact,sans-serif;border:2px solid var(--line);border-radius:50%;transform:rotate(-3deg)}
+.say{background:var(--card);border:2px solid var(--line);padding:12px 16px;box-shadow:5px 5px 0 var(--pc);border-radius:4px 16px 16px 16px}
+.say b{display:block;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.say i{font-style:italic}
+.work h3{font-size:24px!important;text-transform:uppercase}
+.work ol{margin:0;padding-left:0;list-style:none}
+.work li{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.work li input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink);flex:none}
+.work li:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+details.pouce{border:2px dashed var(--hot);padding:10px 14px;margin:0 0 22px;background:light-dark(#fff1ea,#2a1b14)}
+details.pouce summary{font-weight:800;color:var(--hot);cursor:pointer;min-height:28px;text-transform:uppercase;letter-spacing:.03em}
+.q{border-top:2px dashed var(--line);padding:18px 0 8px}
+.q:first-of-type{border-top:0}
+.qh{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.qn{flex:none;background:var(--acc);color:#0d0d0e;font-weight:800;padding:2px 8px;font-size:13px;border:2px solid #0d0d0e}
+.qt{flex:1;font-weight:800;font-size:17px}
+.hint{font-size:14px;color:var(--mut);margin:-2px 0 8px}
+.chip{border:2px solid var(--te);background:var(--teS);color:var(--te);border-radius:99px;padding:5px 12px;font-weight:800;font-size:14px;min-height:38px}
+.chip:hover,.chip.on{background:var(--te);color:#fff}
+.res{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tw{overflow-x:auto;border:2px solid var(--line)}
+table.g{border-collapse:collapse;width:100%;font-size:15px}
+table.g th{background:var(--ink);color:var(--bg);text-align:left;padding:8px;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+table.g td{border-top:1px solid var(--line);padding:4px;vertical-align:top;min-width:110px}
+table.g td.fx{font-weight:700;padding:8px;min-width:90px;background:var(--soft)}
+table.g textarea{min-height:44px;height:44px;border-width:1px;padding:8px;font-size:15px}
+table.g select{min-height:40px;padding:6px;border-width:1px}
+.add{margin-top:8px;border:2px dashed var(--te);background:none;color:var(--te);padding:6px 12px;font-weight:800;min-height:40px}
+.fields{display:grid;gap:10px}
+.up{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.up img{max-width:100%;max-height:260px;border:2px solid var(--line)}
+/* quiz */
+.qz{display:grid;gap:12px}
+.qi{border:2px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg)}
+.qi p{margin:0 0 8px;font-weight:800}
+.ops{display:grid;gap:6px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:4px;padding:9px 12px;min-height:44px;font-weight:700;display:flex;gap:8px;align-items:center}
+.opt:not(:disabled):hover{background:var(--soft);border-color:var(--te)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.sel,.opt.sel:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt.ok{background:#14a85a;color:#fff;border-color:#0d0d0e;opacity:1}
+.opt.ko{background:#e0352b;color:#fff;border-color:#0d0d0e;opacity:1}
+.opt.pop{animation:pop .45s ease-out}
+.opt.shake{animation:shake .45s}
+@keyframes pop{40%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.why{margin-top:8px;font-size:14px;border-left:4px solid var(--te);background:var(--teS);padding:6px 10px}
+.score{font-weight:800;margin-top:4px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{border:2px solid #0d0d0e;background:var(--acc);color:#0d0d0e;border-radius:4px;padding:10px 18px;font-weight:800;min-height:48px;box-shadow:4px 4px 0 #0d0d0e;transition:transform .1s,box-shadow .1s;text-transform:uppercase;letter-spacing:.03em;font-size:15px}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0d0d0e}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0d0d0e}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:4px 4px 0 var(--line)}
+.btn.go{background:var(--hot);color:#fff}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start}
+.step::before{counter-increment:s;content:counter(s);width:44px;height:44px;background:var(--ink);color:var(--acc);display:grid;place-items:center;font:26px Anton,Impact,sans-serif;border-radius:50%}
+.step h3{font-size:24px;text-transform:uppercase}
+.step p{margin:4px 0 8px}
+.miss{color:var(--hot);font-weight:800}
+.url{font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.lv{display:flex;flex-wrap:wrap;gap:6px}
+.lv label{border:2px solid var(--line);padding:6px 10px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px}
+.lv label:has(input:checked){background:var(--acc);color:#0d0d0e;border-color:#0d0d0e}
+.lv input{accent-color:#0d0d0e}
+.ae{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.ticket{position:sticky;top:70px;background:#0f3d24;color:#f2f2ee;font-family:"Courier Prime",monospace;padding:18px 16px 20px;box-shadow:6px 6px 0 #0d0d0e;border:3px solid #f2f2ee;outline:2px solid #0d0d0e;transform:rotate(1deg);background-image:linear-gradient(90deg,transparent calc(50% - 1px),#ffffff40 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),radial-gradient(circle at 50% 50%,transparent 38px,#ffffff40 38px 40px,transparent 40px)}
+.ticket h3{font-family:Anton,Impact,sans-serif;text-align:center;font-size:20px;letter-spacing:.04em;font-weight:400}
+.ticket .c{text-align:center;font-size:12px;margin:2px 0 10px}
+.tl{display:flex;font-size:14px;gap:6px;background:#0f3d24cc}
+.tl span:nth-child(2){flex:1;border-bottom:1px dotted #ffffff80;transform:translateY(-5px)}
+.tl.no{color:#ffffff80}
+.tt{border-top:2px dashed #f2f2ee;margin-top:10px;padding-top:8px;font-weight:700;display:flex;justify-content:space-between;background:#0f3d24cc}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--card);border-left:3px solid var(--line);z-index:40;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{background:#0d0d0e;color:var(--acc);padding:14px 16px;display:flex;gap:10px;align-items:center}
+.dh h3{flex:1;font-size:22px;text-transform:uppercase}
+.dh button{background:var(--acc);color:#0d0d0e;border:0;min-width:44px;min-height:44px;font-weight:800}
+.dl{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;border-bottom:2px solid var(--line);max-height:30vh;overflow:auto}
+.db{padding:16px;overflow:auto;flex:1}
+.db table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.db td,.db th{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}.db th{background:var(--soft)}
+.db .src{font-size:13px;color:var(--mut)}
+.db svg{width:100%;height:auto;border:2px solid var(--line);background:#f7f7f2}
+.plan{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(48px,auto);gap:4px;font-size:12px;font-weight:800;text-align:center;margin-top:8px}
+.plan div{display:grid;place-items:center;color:#14141a;padding:4px;border-radius:3px}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,calc(-100% - 40px));background:#0d0d0e;color:var(--acc);border:2px solid var(--acc);padding:12px 20px;font-weight:800;z-index:60;transition:transform .35s;max-width:92vw;text-align:center;text-transform:uppercase;letter-spacing:.03em}
+.toast.on{transform:translate(-50%,0)}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:55}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:70;padding:16px}
+.modal.on{display:grid}
+.modal .card{max-width:380px;width:100%}
+footer{text-align:center;padding:10px 16px 80px;color:var(--mut);font-size:14px}
+footer button{background:none;border:0;text-decoration:underline;color:var(--mut);min-height:44px}
+.prof{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 90px}
+.ptop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.ptop h2{flex:1;font-size:40px;text-transform:uppercase}
+.drop{display:block;cursor:pointer;border:3px dashed var(--te);padding:22px;text-align:center;background:var(--teS);margin-bottom:22px}
+.drop.hov{background:var(--te);color:#fff}
+.pg{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+.lst button{display:flex;align-items:center;width:100%;justify-content:space-between;gap:8px;text-align:left;border:2px solid var(--line);background:var(--card);padding:10px 12px;margin-bottom:8px;min-height:48px}
+.lst button[aria-current=true]{box-shadow:4px 4px 0 var(--line);background:var(--soft)}
+.pill{flex:none;border-radius:99px;padding:2px 10px;font-weight:800;font-size:13px;color:#fff;white-space:nowrap;text-align:center}
+.sum{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:start}
+.big{padding:16px;text-align:center;color:#fff;border:2px solid var(--line)}
+.big b{display:block;font:60px/1 Anton,Impact,sans-serif}
+.big span{font-weight:800}
+.ph3{font-size:20px;margin:14px 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:center;text-transform:uppercase}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) 62px 96px 96px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cr .sc{text-align:right;font-variant-numeric:tabular-nums}
+.crh{font-size:12px;color:var(--mut);border-bottom:2px solid var(--line);text-transform:uppercase}
+.pq{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:14px;border-top:2px dashed var(--line);padding:14px 0}
+.ans{background:var(--soft);padding:10px 12px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ans table{border-collapse:collapse;width:100%;font-size:13px;white-space:normal}.ans td,.ans th{border:1px solid var(--line);padding:4px 6px;vertical-align:top;text-align:left}
+.ans.vide{color:var(--mut);font-style:italic}
+.repere{margin-top:8px;border-left:4px solid var(--te);background:var(--teS);padding:8px 12px;font-size:14px}
+.pin{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pin input{width:76px;font-size:16px;padding:8px;border:2px solid var(--line);min-height:44px;background:var(--bg);text-align:right}
+.pin button{border:2px solid var(--line);background:var(--card);min-width:44px;min-height:44px;font-weight:800}
+.leg{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;margin-top:10px;justify-content:center}
+.muted{color:var(--mut)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.ticket{position:static;transform:none}.pg,.sum{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.tagwrap svg{width:170px}.id{grid-template-columns:minmax(0,1fr)}.pq{grid-template-columns:minmax(0,1fr)}.cr{grid-template-columns:minmax(0,1fr) 54px 84px}.cr .ael{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hbtn" id="snd" aria-pressed="false">🔇 Son</button>
+  <div>
+    <div class="brand"><b>CAP EPC</b><small>Dossier pédagogique de LEGER Isabelle – ce n'est pas un document de l'entreprise adidas</small></div>
+    <span class="k">Scénario 1 · CAP Équipier polyvalent du commerce · 1re année</span>
+    <h1>Bienvenue chez <span>adidas</span></h1>
+    <p>adidas Originals Store Nancy – centre commercial Saint-Sébastien · Niveau 1 : découverte</p>
+    <div class="xp" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100"><i id="xp-i"></i><b id="xp-b">0 annexe remplie</b></div>
+    <div class="medals" id="medals" aria-label="Médailles des missions"></div>
+    <p class="shout" id="bub" aria-live="polite">9 missions. 3 blocs. 1 équipe. Échauffement terminé : à toi de jouer !</p>
+  </div>
+  <div class="tagwrap">
+    <svg id="jersey" viewBox="0 0 260 300" role="img" aria-label="Ton maillot : ton statut et ta progression">
+      <path d="M85 20 L60 28 L10 70 L38 118 L62 102 L62 285 L198 285 L198 102 L222 118 L250 70 L200 28 L175 20 C165 42 95 42 85 20 Z" fill="#f2f2ee" stroke="#0d0d0e" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M85 20 C95 42 165 42 175 20" fill="none" stroke="#3dff8b" stroke-width="8"/>
+      <path d="M62 250 L198 250 L198 285 L62 285 Z" fill="#0d0d0e"/>
+      <path d="M10 70 L38 118 M250 70 L222 118" stroke="#ff5a1f" stroke-width="9"/>
+      <text x="130" y="82" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#575a60">TON STATUT</text>
+      <text id="rk" x="130" y="108" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="26" fill="#0d0d0e">ROOKIE</text>
+      <text id="pc" x="130" y="212" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="92" fill="#0d0d0e" stroke="#3dff8b" stroke-width="2.5" paint-order="stroke">0</text>
+      <text x="130" y="273" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="13" letter-spacing="3" fill="#3dff8b">% DU DOSSIER</text>
+    </svg>
+  </div>
+</header>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<div id="v-el">
+<main class="wrap">
+  <div>
+    <nav class="tabs" role="tablist" id="tabs" aria-label="Parties du dossier"></nav>
+    <div id="view"></div>
+  </div>
+  <aside class="ticket" aria-label="Feuille de match : ta progression">
+    <h3>FEUILLE DE MATCH</h3>
+    <div class="c">adidas Nancy · Scénario 1</div>
+    <div id="tk"></div>
+    <div class="tt"><span>SCORE</span><span id="tk-t">0 %</span></div>
+  </aside>
+</main>
+<button class="btn go fab" id="fab">📚 Docs</button>
+</div>
+
+<div id="v-pr" hidden>
+<section class="prof">
+  <div class="ptop">
+    <h2>Espace enseignante</h2>
+    <button class="btn alt" id="csv">Exporter la classe (CSV)</button>
+    <button class="btn alt" id="back">Retour au dossier élève</button>
+  </div>
+  <label class="drop" id="drop">
+    <strong>Glisse ici les PDF des élèves</strong> (téléchargés depuis le nuage) ou clique pour les choisir.
+    <input type="file" id="fin" accept="application/pdf,.pdf" multiple hidden>
+    <div class="leg" id="leg"></div>
+  </label>
+  <div class="pg">
+    <nav class="lst" id="lst" aria-label="Élèves"></nav>
+    <div id="det"></div>
+  </div>
+</section>
+</div>
+
+<footer><button id="open-prof">Espace enseignante</button></footer>
+
+<aside class="drawer" id="drawer" aria-label="Documents ressources" aria-hidden="true">
+  <div class="dh"><h3 id="d-t">Documents</h3><button id="d-x" aria-label="Fermer">✕</button></div>
+  <div class="dl" id="d-l"></div>
+  <div class="db" id="d-b"></div>
+</aside>
+<div class="modal" id="mod"><form class="card" id="mod-f">
+  <h2>Accès enseignante</h2>
+  <label class="f"><span>Code</span><input type="text" id="mod-i" autocomplete="off"></label>
+  <p class="miss" id="mod-e" hidden>Code incorrect.</p>
+  <div class="nav" style="margin-top:12px"><button type="button" class="btn alt" id="mod-x">Annuler</button><button class="btn">Entrer</button></div>
+</form></div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="conf"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+{
+/* ===================== RÉGLAGES ===================== */
+const CFG={id:"adidas-s1-capepc",codeHash:"406a8e47b552b8c73d72097b6259689dfc9f0f1f2613dbf9a17204c8e29518e7",depot:"https://nuage15.apps.education.fr/index.php/s/XsqKKszXc57kt8K",
+  titre:"Scénario 1 – Bienvenue chez adidas",sous:"CAP EPC · 1re année · Enseignante : LEGER Isabelle",classe:"CAP EPC",court:"Adidas_S1"};
+/* Échelle de l'enseignante + couleurs Cpro */
+const NIV=[{nom:"Novice",min:0,c:"#d93025",cp:"Rouge"},{nom:"Débrouillé",min:10,c:"#f29900",cp:"Orange"},{nom:"Averti",min:13.5,c:"#7cc242",cp:"Vert clair"},{nom:"Expert",min:16,c:"#1e7d32",cp:"Vert foncé"}];
+const NE={nom:"Non évalué",c:"#2b6cb0",cp:"Bleu"};
+const AE=["Novice – je découvre","Débrouillé – je fais avec de l'aide","Averti – je fais seul(e)","Expert – je fais et j'explique"];
+
+/* ===================== CONTENU DU DOSSIER ===================== */
+const FICT='<span class="tag">DONNÉES FICTIVES</span>';
+const SHOE='<path d="M0 30 L0 18 Q12 16 24 5 L42 3 Q50 12 64 16 L80 20 Q88 22 88 30 Z"/><path d="M0 30 L88 30 L88 37 L0 37 Z" fill="#3a3a3a"/>';
+const DOCS={
+A:{t:"Doc A – L'entreprise adidas",h:`<ul><li>adidas est une entreprise allemande d'articles de sport : chaussures, vêtements et accessoires.</li><li>Elle a été créée le 18 août 1949 par Adolf « Adi » Dassler, à Herzogenaurach, en Allemagne. Son siège y est toujours.</li><li>Le nom vient du prénom et du nom de son fondateur : <strong>Adi Das</strong>sler.</li><li>En 2025, le groupe a réalisé un chiffre d'affaires record d'environ <strong>24,8 milliards d'euros</strong>.</li><li>La gamme <strong>Originals</strong> fait partie de l'univers « Lifestyle » de la marque : des produits de mode inspirés du sport.</li><li>adidas vend dans ses propres magasins, sur son site internet et chez d'autres magasins (revendeurs).</li></ul><p class="src">Sources : adidas, FAQ et fiche « 75 years of adidas » (12/08/2024), adidas-group.com ; adidas, communiqué de presse du 29/01/2026 et rapport annuel 2025 (chiffre d'affaires 2025).</p>`},
+B:{t:"Doc B – Le magasin adidas Originals de Nancy",f:1,h:`<table><tr><th>Nom et adresse (réels)</th><td>adidas Originals Store Nancy – centre commercial Saint-Sébastien, rue des Ponts, 54000 Nancy</td></tr><tr><th>Accès</th><td>Centre-ville de Nancy, dans un centre commercial. À rechercher toi-même : l'arrêt de tram ou de bus le plus proche.</td></tr><tr><th>Horaires (fictifs)</th><td>Du lundi au samedi, 10 h – 19 h 30. Fermé le dimanche.</td></tr><tr><th>Équipe (fictive)</th><td>9 personnes : 1 responsable de magasin, 1 responsable de la réserve, 1 responsable visuel (vitrines et rayons), 5 équipiers de vente, 1 apprenti.</td></tr><tr><th>Ce qu'on vend (simplifié)</th><td>Sneakers · Vêtements homme, femme et enfant (sweats, t-shirts, survêtements) · Accessoires (casquettes, sacs, chaussettes) · Point de retrait des commandes internet.</td></tr><tr><th>Méthode de vente</th><td>Libre-service assisté : le client se sert, l'équipier accueille, conseille, range et encaisse.</td></tr></table><p class="src">Sources : nom et adresse : annuaires PagesJaunes et Mapdoor (fiche « adidas Originals Store Nancy ») ; les autres informations sont inventées pour la classe.</p>`},
+C:{t:"Doc C – Ton équipe pendant le scénario",f:1,h:`<table><tr><th>Ton tuteur ou ta tutrice (fictifs)</th><th>Bloc du CAP</th><th>Tes missions</th></tr><tr><td>M. Hugo Lambert, responsable de la réserve</td><td>Bloc 1 – Recevoir et suivre les commandes</td><td>1.1 · 1.2 · 1.3</td></tr><tr><td>Mme Jade Morel, responsable visuel et rayons</td><td>Bloc 2 – Mettre en valeur et approvisionner</td><td>2.1 · 2.2 · 2.3</td></tr><tr><td>Mme Léa Fontaine, responsable du magasin</td><td>Bloc 3 – Conseiller et accompagner le client dans son parcours d'achat</td><td>3.1 · 3.2 · 3.3</td></tr></table>`},
+1:{t:"Doc 1 – Bon de commande et bon de livraison",f:1,h:`<p>Bon de commande <strong>BC n° CMD-0112</strong> (envoyé le 12/01/2027) · Bon de livraison <strong>BL n° BL-0119-07</strong> (livraison du mardi 19/01/2027, 4 cartons).</p><table><tr><th>Réf.</th><th>Article</th><th>Qté commandée (BC)</th><th>Qté indiquée sur le BL</th></tr><tr><td>SNK-W-42</td><td>Sneakers « Court 54 » blanches, pointure 42</td><td>6</td><td>6</td></tr><tr><td>SNK-W-43</td><td>Sneakers « Court 54 » blanches, pointure 43</td><td>6</td><td>6</td></tr><tr><td>SWT-N-M</td><td>Sweat à capuche noir, taille M</td><td>10</td><td>10</td></tr><tr><td>TSH-B-S</td><td>T-shirt blanc, taille S</td><td>12</td><td>12</td></tr><tr><td>CAS-N</td><td>Casquette noire</td><td>8</td><td>6</td></tr></table><p class="src">« Court 54 » est un modèle inventé pour la classe.</p>`},
+2:{t:"Doc 2 – Ce qu'Hugo et toi trouvez dans les cartons",f:1,h:`<ul><li>4 cartons livrés : c'est bien le nombre écrit sur le BL.</li><li><strong>Carton n° 2</strong> : un coin écrasé. Dedans : 5 boîtes de sneakers pointure 43.</li><li>Carton n° 1 : 6 boîtes de sneakers pointure 42, en bon état.</li><li>Carton n° 3 : 10 sweats noirs taille M, dont <strong>1 taché</strong>.</li><li>Carton n° 4 : 12 t-shirts taille S… mais ils sont <strong>noirs</strong> (étiquette TSH-N-S) au lieu de blancs. Et 6 casquettes noires.</li></ul>`},
+3:{t:"Doc 3 – Réceptionner une livraison : la méthode",h:`<ol><li><strong>Je compte les colis</strong> et je regarde leur état (écrasé, ouvert, mouillé), devant le livreur.</li><li><strong>Je compare 3 choses</strong> : ce que le magasin a commandé (BC), ce que le livreur dit livrer (BL) et ce qu'il y a vraiment dans les cartons.</li><li><strong>Contrôle quantitatif</strong> : le bon nombre d'articles. <strong>Contrôle qualitatif</strong> : le bon produit (référence, taille, couleur) et en bon état.</li><li><strong>J'écris des réserves</strong> sur le BL du livreur s'il y a un problème : précises (quoi, combien, quel carton), datées et signées. Exemple : « Carton n° 2 écrasé ». La mention « sous réserve de déballage » ne sert à rien.</li><li><strong>Le magasin confirme ensuite ses réserves au transporteur</strong> par lettre recommandée dans les <strong>3 jours</strong> (jours fériés non compris) après la réception.</li><li><strong>Je préviens mon responsable</strong> de chaque anomalie. Une erreur de produit (mauvaise couleur, mauvaise taille) se règle avec l'entrepôt ou le fournisseur.</li></ol><p class="src">Sources : Code de commerce, article L133-3 (délai de 3 jours) ; référentiel du CAP EPC, compétence C1.2 « Réceptionner ».</p>`},
+4:{t:"Doc 4 – Le plan de la réserve",f:1,h:`<div class="plan" role="img" aria-label="Plan de la réserve : zone A chaussures, zone B textile, zone C accessoires, zone D retraits clients, zone E retours et litiges, quai de réception, local déchets">
+<div style="grid-column:1/4;grid-row:1/3;background:#ffd9c7">A – CHAUSSURES<br>rangées par modèle puis par pointure</div><div style="grid-column:4/7;grid-row:1/3;background:#d6e2ff">B – TEXTILE<br>par article, couleur puis taille</div><div style="grid-column:7/9;grid-row:1/3;background:#e6d6ff">C – ACCESSOIRES<br>casquettes, sacs, chaussettes</div>
+<div style="grid-column:1/3;grid-row:3;background:#c9f5da">D – RETRAITS CLIENTS</div><div style="grid-column:3/5;grid-row:3;background:#ffc9c9">E – RETOURS / LITIGES<br>produits abîmés ou erreurs</div><div style="grid-column:5/7;grid-row:3;background:#e3e3e3">Allée (toujours libre)</div><div style="grid-column:7/9;grid-row:3;background:#bdbdbd">Local déchets</div>
+<div style="grid-column:1/9;grid-row:4;background:#444;color:#fff">QUAI DE RÉCEPTION – porte vers le magasin à droite</div></div>`},
+5:{t:"Doc 5 – Ranger et manipuler en sécurité",f:1,h:`<table><tr><th>Matériel</th><th>Pour quoi ?</th></tr><tr><td>Transpalette</td><td>Déplacer une palette entière</td></tr><tr><td>Diable (chariot à 2 roues)</td><td>Déplacer une pile de cartons</td></tr><tr><td>Escabeau ou marchepied</td><td>Attraper ou ranger en hauteur (on ne grimpe jamais sur les étagères)</td></tr><tr><td>Cutter de sécurité</td><td>Ouvrir les cartons sans abîmer les produits</td></tr></table><ul><li><strong>Porter une charge</strong> : je plie les jambes, je garde le dos droit, je tiens la charge près du corps.</li><li><strong>Ranger</strong> : le lourd en bas, le léger en haut ; chaque produit dans sa zone (Doc 4).</li><li><strong>Rotation</strong> : premier entré, premier sorti. Les produits arrivés en premier sortent en premier.</li><li><strong>Propreté</strong> : allées toujours libres, pas de carton par terre.</li></ul><p><strong>Tri des déchets du magasin</strong> ${FICT} : cartons pliés à plat dans la benne cartons · films plastique dans le bac plastique · papier de soie des boîtes dans le bac papier · cintres dans le bac réemploi (ils resservent).</p><p class="src">Source : référentiel du CAP EPC, compétence C1.3 « Stocker » (matériel de manutention, rotation, tri des contenants, propreté de la réserve).</p>`},
+6:{t:"Doc 6 – L'état du stock en réserve (mardi 19/01/2027)",f:1,h:`<table><tr><th>Produit</th><th>Stock actuel</th><th>Seuil d'alerte</th><th>Stock maximum</th></tr><tr><td>Sneakers « Court 54 » blanches, pointure 40</td><td>3</td><td>4</td><td>10</td></tr><tr><td>Sneakers « Court 54 » blanches, pointure 41</td><td>8</td><td>4</td><td>10</td></tr><tr><td>Sneakers « Court 54 » blanches, pointure 44</td><td>0</td><td>3</td><td>8</td></tr><tr><td>Sweat à capuche noir, taille S</td><td>2</td><td>5</td><td>15</td></tr><tr><td>T-shirt blanc, taille M</td><td>14</td><td>6</td><td>20</td></tr><tr><td>Casquette blanche</td><td>4</td><td>4</td><td>12</td></tr></table><p><strong>La règle du magasin</strong> : si le stock actuel est <strong>inférieur ou égal</strong> au seuil d'alerte, je propose une commande. <strong>Quantité à commander = stock maximum − stock actuel.</strong></p>`},
+7:{t:"Doc 7 – Les commandes « retrait en magasin »",f:1,h:`<p>Ces commandes ont été passées sur internet. Elles doivent être prêtes le mardi 19/01/2027.</p><table><tr><th>N° commande</th><th>Client</th><th>Articles</th></tr><tr><td>CC-0118-01</td><td>Mme Lina Haddad</td><td>1 sweat à capuche gris taille L + 1 casquette blanche</td></tr><tr><td>CC-0118-02</td><td>M. Tom Weber</td><td>1 paire de sneakers « Court 54 » blanches pointure 41 + 1 lot de 3 paires de chaussettes</td></tr><tr><td>CC-0118-03</td><td>Mme Chloé Martin</td><td>1 paire de sneakers « Court 54 » blanches pointure 44 + 1 t-shirt blanc taille M</td></tr></table><p><strong>Procédure du magasin</strong> :</p><ul><li>Je prélève les articles dans la bonne zone de la réserve (Doc 4), puis je vérifie chaque article avec la commande (référence, taille, couleur, quantité).</li><li>S'il manque un article, je ne prépare pas un colis incomplet : je préviens Hugo, qui contacte le client.</li><li>Je colle l'étiquette du colis : nom du client, n° de commande, nombre d'articles, date limite de retrait.</li><li>La commande est gardée <strong>14 jours</strong> : date limite = date où la commande est prête + 14 jours.</li><li>Je range le colis en zone D et j'enregistre son arrivée sur la tablette.</li></ul>`},
+8:{t:"Doc 8 – Les règles d'un rayon au top",h:`<ul><li><strong>Réassort</strong> : je remplis le rayon avant qu'il soit vide, pour éviter la rupture. À rapporter = capacité du rayon − quantité en rayon.</li><li><strong>Une place pour chaque produit</strong> : un seul modèle et une seule couleur par emplacement.</li><li><strong>Ordre des tailles</strong> : de la plus petite à la plus grande, de gauche à droite.</li><li><strong>Facing</strong> : les produits sont tournés vers le client, bien alignés, au bord de l'étagère.</li><li><strong>Qualité</strong> : je retire tout produit abîmé, taché ou sans étiquette et je le mets en zone E (Doc 4).</li><li><strong>Prix</strong> : chaque produit a une étiquette prix visible.</li><li><strong>Propreté et sécurité</strong> : pas de carton dans l'allée, étagères dépoussiérées.</li></ul><p class="src">Source : référentiel du CAP EPC, compétences C2.1 et C2.2 (réassort, présentation marchande, rotation, produits impropres à la vente, propreté).</p>`},
+9:{t:"Doc 9 – Photo du mur de sneakers ce matin",f:1,h:`<svg viewBox="0 0 520 330" role="img" aria-label="Schéma du mur de sneakers avec 6 erreurs numérotées"><defs><g id="sh">${SHOE}</g></defs>
+<rect x="0" y="0" width="520" height="330" fill="#ecebe5"/>
+<text x="260" y="22" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="18" fill="#222">MUR SNEAKERS « COURT 54 » BLANCHES</text><text x="14" y="62" font-family="DM Sans,sans-serif" font-weight="800" font-size="12" fill="#555" transform="rotate(-90 14 62)">HOMME</text><text x="14" y="182" font-family="DM Sans,sans-serif" font-weight="800" font-size="12" fill="#555" transform="rotate(-90 14 182)">FEMME</text>
+<rect x="20" y="120" width="480" height="10" fill="#7a5b3a"/><rect x="20" y="240" width="480" height="10" fill="#7a5b3a"/>
+<g fill="#ffffff" stroke="#222" stroke-width="2"><use href="#sh" x="35" y="80"/></g>
+<rect x="150" y="70" width="100" height="48" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="6 4"/>
+<g fill="#ffffff" stroke="#222" stroke-width="2"><use href="#sh" x="275" y="80"/><use href="#sh" x="395" y="80"/></g>
+<g font-family="DM Sans,sans-serif" font-weight="800" font-size="14" fill="#fff"><rect x="60" y="131" width="34" height="20" fill="#222"/><text x="77" y="146" text-anchor="middle">40</text><rect x="180" y="131" width="34" height="20" fill="#222"/><text x="197" y="146" text-anchor="middle">41</text><rect x="300" y="131" width="34" height="20" fill="#222"/><text x="317" y="146" text-anchor="middle">43</text><rect x="420" y="131" width="34" height="20" fill="#222"/><text x="437" y="146" text-anchor="middle">42</text></g>
+<rect x="455" y="88" width="42" height="24" fill="#fff" stroke="#222"/><text x="476" y="105" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="12" fill="#222">110 €</text>
+<g fill="#ffffff" stroke="#222" stroke-width="2"><use href="#sh" x="35" y="200"/></g>
+<g fill="#8a6a3a" opacity=".85"><circle cx="62" cy="222" r="7"/><circle cx="74" cy="226" r="4"/></g><path d="M40 232 L60 236 M70 233 L90 237" stroke="#c0392b" stroke-width="2"/>
+<g fill="#ffffff" stroke="#222" stroke-width="2"><use href="#sh" x="155" y="200"/></g>
+<g fill="#1b1b1b" stroke="#222" stroke-width="2"><use href="#sh" x="275" y="200"/></g>
+<g fill="#ffffff" stroke="#222" stroke-width="2"><use href="#sh" x="395" y="200"/></g>
+<rect x="455" y="208" width="42" height="24" fill="none" stroke="#999" stroke-dasharray="4 3"/><text x="476" y="225" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="13" fill="#999">?</text>
+<g font-family="DM Sans,sans-serif" font-weight="800" font-size="14" fill="#fff"><rect x="60" y="251" width="34" height="20" fill="#222"/><text x="77" y="266" text-anchor="middle">37</text><rect x="180" y="251" width="34" height="20" fill="#222"/><text x="197" y="266" text-anchor="middle">38</text><rect x="300" y="251" width="34" height="20" fill="#222"/><text x="317" y="266" text-anchor="middle">39</text><rect x="420" y="251" width="34" height="20" fill="#222"/><text x="437" y="266" text-anchor="middle">40</text></g>
+<rect x="360" y="282" width="80" height="40" fill="#c9a26b" stroke="#6b4f2a" stroke-width="2"/><path d="M360 296 L440 296" stroke="#6b4f2a"/><text x="400" y="315" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="800" fill="#4a3519">CARTON</text>
+<g font-family="Anton,Impact,sans-serif" font-size="16" fill="#fff" text-anchor="middle"><circle cx="200" cy="62" r="14" fill="#e0352b"/><text x="200" y="68">1</text><circle cx="378" cy="160" r="14" fill="#e0352b"/><text x="378" y="166">2</text><circle cx="28" cy="190" r="14" fill="#e0352b"/><text x="28" y="196">3</text><circle cx="476" cy="190" r="14" fill="#e0352b"/><text x="476" y="196">4</text><circle cx="460" cy="290" r="14" fill="#e0352b"/><text x="460" y="296">5</text><circle cx="318" cy="190" r="14" fill="#e0352b"/><text x="318" y="196">6</text></g>
+</svg><p class="src">Schéma inventé pour la classe. Les cercles rouges indiquent où regarder.</p>`},
+10:{t:"Doc 10 – Calculer un prix de vente",h:`<table><tr><th>Je cherche…</th><th>Je calcule…</th></tr><tr><td>Prix de vente TTC (prix payé par le client)</td><td>Prix d'achat HT × coefficient</td></tr><tr><td>Prix de vente HT</td><td>Prix de vente TTC ÷ 1,20</td></tr><tr><td>TVA</td><td>Prix de vente TTC − prix de vente HT</td></tr></table><p><strong>HT</strong> = hors taxes · <strong>TTC</strong> = toutes taxes comprises. Les vêtements et les chaussures sont soumis au taux normal de TVA : <strong>20 %</strong>. Arrondis tes résultats au centime (2 chiffres après la virgule).</p><p><strong>Exemple</strong> : prix d'achat HT 10,00 € × coefficient 2,5 = 25,00 € TTC. 25,00 ÷ 1,20 = 20,83 € HT. TVA = 25,00 − 20,83 = 4,17 €.</p><p class="src">Sources : economie.gouv.fr, « Quels sont les taux de TVA en vigueur en France ? » (11/12/2025) ; référentiel du CAP EPC, compétence C2.3 (« calculer le prix de vente »).</p>`},
+11:{t:"Doc 11 – Les nouveautés à mettre en rayon",f:1,h:`<table><tr><th>Article</th><th>Prix d'achat HT</th><th>Coefficient du magasin</th></tr><tr><td>T-shirt blanc</td><td>12,50 €</td><td>2,8</td></tr><tr><td>Sweat à capuche noir</td><td>23,00 €</td><td>2,6</td></tr><tr><td>Sneakers « Court 54 »</td><td>40,00 €</td><td>2,75</td></tr><tr><td>Casquette blanche</td><td>9,00 €</td><td>3</td></tr></table>`},
+12:{t:"Doc 12 – Les règles d'affichage des prix",h:`<ul><li>Le prix est affiché en euros <strong>TTC</strong>.</li><li>Le client doit connaître le prix <strong>avant d'acheter</strong>, sans avoir à le demander : étiquette sur le produit ou panneau juste à côté.</li><li>En vitrine, le prix doit être lisible depuis l'extérieur.</li><li>Pour une réduction, on affiche la réduction <strong>et</strong> le prix de référence (le prix pratiqué pendant au moins 30 jours avant la réduction).</li><li>Si les règles ne sont pas respectées, le magasin risque une amende.</li></ul><p class="src">Sources : Service-Public Entreprendre, « Affichage des prix : règles à respecter » (vérifié le 02/07/2024) ; Code de la consommation, article L112-1 et suivants.</p>`},
+13:{t:"Doc 13 – Ce que tu relèves en rayon (mercredi 20/01/2027)",f:1,h:`<table><tr><th>Étiquette</th><th>Ce que tu vois</th><th>Prix enregistré en caisse</th></tr><tr><td>1</td><td>Mur sneakers « Court 54 » : étiquette 110,00 €</td><td>110,00 €</td></tr><tr><td>2</td><td>Table des t-shirts blancs : étiquette 32,00 €</td><td>35,00 €</td></tr><tr><td>3</td><td>Présentoir des casquettes : aucune étiquette</td><td>27,00 €</td></tr><tr><td>4</td><td>Sweats gris : affiche « −30 % jusqu'au 10/01/2027 »</td><td>59,80 € (pas de réduction)</td></tr><tr><td>5</td><td>Étagère des sacs : étiquette « Chaussettes, lot de 3 – 15,00 € »</td><td>Sac : 30,00 €</td></tr></table>`},
+14:{t:"Doc 14 – Le paquet cadeau du magasin",f:1,h:`<ol><li>J'enlève l'étiquette prix du produit (c'est un cadeau !).</li><li>Je choisis un papier à la bonne taille : ni trop grand, ni trop petit.</li><li>Je plie et je scotche proprement, sans plis ni déchirures.</li><li>J'ajoute le ruban et le sticker du magasin.</li><li>Je montre le paquet à la cliente, je le mets dans un sac avec le ticket cadeau.</li></ol>`},
+15:{t:"Doc 15 – La démarque, c'est quoi ?",h:`<p>La <strong>démarque</strong>, ce sont les produits perdus par le magasin : il les a payés, mais il ne les vendra pas.</p><ul><li><strong>Démarque connue</strong> : on sait ce qui s'est passé et on l'enregistre (produit abîmé ou taché retiré de la vente, vol constaté, casse).</li><li><strong>Démarque inconnue</strong> : on découvre un écart à l'inventaire, sans savoir pourquoi (vol pas vu, erreur à la réception, erreur de saisie).</li></ul><p><strong>Pour lutter contre la démarque</strong> : poser les antivols sur les produits, ranger la réserve, bien contrôler les livraisons, être présent et dire bonjour aux clients, signaler les produits abîmés.</p><p><strong>L'inventaire</strong> : on compte les produits et on compare avec le stock de l'ordinateur. <strong>Écart = quantité comptée − stock informatique</strong>. <strong>Valeur de l'écart = écart × prix d'achat HT</strong>. Un inventaire « tournant » se fait sur quelques produits à la fois.</p><p class="src">Source : référentiel du CAP EPC, compétence C2.5 « Lutter contre la démarque et participer aux opérations d'inventaire ».</p>`},
+16:{t:"Doc 16 – Inventaire tournant (jeudi 21/01/2027)",f:1,h:`<table><tr><th>Produit</th><th>Stock informatique</th><th>Quantité comptée</th><th>Prix d'achat HT</th></tr><tr><td>Sneakers « Court 54 » (toutes pointures)</td><td>36</td><td>34</td><td>40,00 €</td></tr><tr><td>Sweat à capuche noir</td><td>20</td><td>20</td><td>23,00 €</td></tr><tr><td>T-shirt blanc</td><td>45</td><td>41</td><td>12,50 €</td></tr><tr><td>Casquette blanche</td><td>18</td><td>15</td><td>9,00 €</td></tr></table>`},
+17:{t:"Doc 17 – Préparer son poste",h:`<ul><li><strong>Ma tenue</strong> : tenue du magasin propre, badge avec mon prénom, téléphone personnel rangé.</li><li><strong>Le terminal de paiement (TPE)</strong> : allumé, connecté, avec du papier.</li><li><strong>Le terminal mobile ou la tablette de vente</strong> : chargé, connecté (pour voir le stock et passer des commandes).</li><li><strong>Les fournitures</strong> : sacs, rouleaux de tickets, papier cadeau, antivols et détacheur.</li><li><strong>Le fond de caisse</strong> : compté avec la responsable en début de journée.</li><li><strong>Mon espace</strong> : comptoir rangé et propre.</li></ul><p class="src">Source : référentiel du CAP EPC, compétence C3.1 « Préparer son environnement de travail ».</p>`},
+18:{t:"Doc 18 – Accueillir le client",h:`<ul><li><strong>Les 3 S</strong> : je <strong>souris</strong>, je <strong>salue</strong> (« Bonjour madame »), je <strong>regarde</strong> le client.</li><li><strong>Le bon moment</strong> : je laisse le client regarder, puis je vais le voir quand il cherche, hésite ou compare.</li><li><strong>La phrase d'ouverture</strong> : évite « Je peux vous aider ? » (on te répond souvent « Non, je regarde »). Préfère une phrase sur le produit : « Ce modèle existe aussi en blanc et vert, vous cherchez pour vous ? »</li><li><strong>Je m'adapte</strong> : client pressé → je vais à l'essentiel ; client qui hésite → je le rassure ; famille → je parle aussi à l'enfant.</li><li><strong>Je reste disponible</strong> : pas de téléphone, pas de discussion entre collègues devant les clients.</li></ul><p class="src">Source : référentiel du CAP EPC, compétence C3.2 « Prendre contact avec le client ».</p>`},
+19:{t:"Doc 19 – Conseiller le client, même si la taille manque",f:1,h:`<ul><li><strong>Je découvre le besoin</strong> avec des questions <strong>ouvertes</strong> (« Pour quelle occasion ? »), <strong>fermées</strong> (« Vous la voulez en blanc ? ») ou <strong>alternatives</strong> (« Plutôt blanc/vert ou blanc/noir ? »).</li><li><strong>J'écoute</strong> sans couper, puis je <strong>reformule</strong> : « Si je comprends bien, vous cherchez… »</li><li><strong>Je présente le produit</strong> : une caractéristique → ce qu'elle apporte au client. « Semelle en caoutchouc » → « elle ne glisse pas ».</li><li><strong>Je propose un produit complémentaire</strong> : chaussettes, sac…</li></ul><p><strong>La taille manque en magasin ? Procédure du magasin</strong> ${FICT} :</p><ol><li>Je regarde le stock sur la tablette : site internet et autres magasins.</li><li>Je propose de commander tout de suite sur la tablette : livraison à domicile ou retrait gratuit au magasin.</li><li>Je peux aussi proposer un autre coloris disponible dans la bonne taille.</li><li>Si le client veut être rappelé, je note son prénom et son téléphone, avec son accord.</li></ol><p>Sur la tablette ce samedi : sneakers « Court 54 » blanches pointure 38 → <strong>disponibles sur le site</strong> ; en blanc/vert pointure 38 → <strong>disponibles en magasin</strong>.</p><p class="src">Source : référentiel du CAP EPC, compétence C3.3 « Accompagner le parcours client dans un contexte omnicanal ».</p>`},
+20:{t:"Doc 20 – Fiches clients pour le jeu de rôle",f:1,h:`<table><tr><th>Fiche</th><th>Le client (à lire seulement par l'élève qui joue le client)</th></tr><tr><td>A</td><td>Mme Nadia Roux, 40 ans. Elle cherche des sneakers pour son fils de 14 ans, pointure 38, pour aller au collège. Budget : 120 €. Frein : « il use ses chaussures très vite ». La pointure 38 en blanc est épuisée en magasin.</td></tr><tr><td>B</td><td>M. Karim Diallo, 25 ans. Il cherche un sweat pour lui, taille M, couleur sombre. Il est pressé : c'est sa pause déjeuner.</td></tr><tr><td>C</td><td>Emma, 17 ans. Elle cherche un cadeau pour l'anniversaire de son frère (casquette ou sweat ?). Budget : 40 €. Elle hésite beaucoup.</td></tr></table>`},
+21:{t:"Doc 21 – Fiche produit : sneakers « Court 54 »",f:1,h:`<table><tr><th>Élément</th><th>Information</th></tr><tr><td>Dessus (tige)</td><td>Cuir</td></tr><tr><td>Intérieur</td><td>Doublure en textile respirant · semelle intérieure amovible</td></tr><tr><td>Semelle</td><td>Caoutchouc, antidérapante</td></tr><tr><td>Pointures</td><td>36 à 46</td></tr><tr><td>Coloris</td><td>Blanc · Blanc/vert · Blanc/noir</td></tr><tr><td>Entretien</td><td>Brosse douce et chiffon humide</td></tr><tr><td>Prix</td><td>110,00 € TTC</td></tr><tr><td>Produits complémentaires</td><td>Chaussettes, lot de 3 : 15,00 € · Sac de sport : 30,00 €</td></tr></table>`},
+22:{t:"Doc 22 – Encaisser et prendre congé",h:`<ol><li>Je dis bonjour et je scanne chaque article.</li><li>J'annonce le total : « Ça fait 121,80 €, s'il vous plaît. »</li><li>Je propose la carte de fidélité du magasin.</li><li><strong>Paiement par carte</strong> : je présente le terminal au client. <strong>Paiement en espèces</strong> : j'annonce la somme reçue (« Sur 130 € »), je pose le billet à côté de la caisse et je rends la monnaie en comptant à voix haute, du total jusqu'à la somme reçue.</li><li>Je retire les antivols, je plie les articles dans le sac et je donne le ticket.</li><li>Je prends congé : « Merci, bonne fin de journée, à bientôt chez adidas ! »</li></ol><p><strong>La carte de fidélité du magasin</strong> ${FICT} : gratuite ; 1 point par euro dépensé ; 10 € de bon d'achat tous les 200 points ; une offre le jour de l'anniversaire du client. Pour l'ouvrir : prénom, nom, adresse mail, avec l'accord du client.</p><p class="src">Source : référentiel du CAP EPC, compétence C3.4 « Finaliser la prise en charge du client » (encaisser, proposer un moyen de fidélisation, prendre congé).</p>`},
+23:{t:"Doc 23 – Recevoir une réclamation",h:`<p><strong>La méthode en 5 étapes</strong> :</p><ol><li><strong>J'écoute</strong> sans couper la parole, je reste calme.</li><li><strong>Je reformule</strong> : « Si je comprends bien, vos sneakers se décollent… »</li><li><strong>Je m'excuse</strong> pour la gêne.</li><li><strong>Je propose une solution simple</strong> (si j'ai le droit de la proposer) et je l'explique.</li><li><strong>Sinon, je transmets</strong> à ma responsable et je dis au client ce qui va se passer.</li></ol><p><strong>Ce que dit la loi</strong> :</p><ul><li><strong>Produit défectueux</strong> : la <strong>garantie légale de conformité</strong> dure <strong>2 ans</strong>. Le client peut demander la réparation ou le remplacement du produit, gratuitement, dans un délai de 30 jours maximum.</li><li><strong>Le produit ne plaît plus</strong> : en magasin, la loi n'oblige pas le commerçant à reprendre ou rembourser un produit. Un échange ou un remboursement est possible seulement si le magasin le propose.</li></ul><p><strong>Les 2 clients de ce samedi 23/01/2027</strong> ${FICT} :</p><ul><li><strong>Client 1 – M. Léo Bernard</strong>, très énervé : il a acheté des sneakers « Court 54 » le 02/01/2027 (il a son ticket). La semelle se décolle déjà.</li><li><strong>Client 2 – Mme Sarah Klein</strong> : elle a acheté un sweat hier. Il ne lui plaît plus. Il n'a pas été porté, l'étiquette est encore dessus, elle a le ticket.</li></ul><p class="src">Sources : Service-Public, « Achat d'un produit : garantie légale de conformité » (fiche F11094, vérifiée le 17/08/2026) ; economie.gouv.fr, fiche « Quand et comment faire jouer la garantie légale de conformité » (délai de 30 jours) ; INC (Institut national de la consommation), « Puis-je exiger le remboursement d'un produit acheté dans un magasin ? » ; référentiel du CAP EPC, compétence C3.5.</p>`},
+24:{t:"Doc 24 – La politique d'échange du magasin",f:1,h:`<ul><li>Échange ou avoir (bon d'achat) possible pendant <strong>30 jours</strong> après l'achat.</li><li>Conditions : présenter le <strong>ticket de caisse</strong> ; article <strong>non porté</strong>, avec ses étiquettes.</li><li>Pour un produit défectueux : appliquer la garantie légale (Doc 23) et prévenir la responsable.</li><li>Tout cas spécial : demander à Léa Fontaine.</li></ul>`},
+25:{t:"Doc 25 – Plan du magasin",f:1,h:`<div class="plan" role="img" aria-label="Plan du magasin : au fond le mur de sneakers, à gauche textile homme et cabines, à droite textile femme et enfant, au centre les tables nouveautés, près de l'entrée les accessoires et la caisse avec le point retrait, porte réserve au fond à droite">
+<div style="grid-column:1/7;grid-row:1;background:#ffd9c7">MUR SNEAKERS (homme · femme · enfant)</div><div style="grid-column:7/9;grid-row:1;background:#bdbdbd">Réserve (privé)</div>
+<div style="grid-column:1/3;grid-row:2/4;background:#d6e2ff">TEXTILE HOMME</div><div style="grid-column:3/7;grid-row:2;border:2px dashed #999;color:var(--ink)">Tables nouveautés</div><div style="grid-column:7/9;grid-row:2/4;background:#ffe0ef">TEXTILE FEMME · ENFANT</div>
+<div style="grid-column:3/7;grid-row:3;background:#e6d6ff">ACCESSOIRES (casquettes, sacs, chaussettes)</div>
+<div style="grid-column:1/3;grid-row:4;background:#e3e3e3">Cabines d'essayage</div><div style="grid-column:3/5;grid-row:4;background:#444;color:#fff">ENTRÉE</div><div style="grid-column:5/9;grid-row:4;background:#c9f5da">CAISSE + POINT RETRAIT commandes internet</div></div>`}
+};
+const DORD=["A","B","C",...Array.from({length:25},(_,i)=>String(i+1))];
+const B=(n,k)=>Array.from({length:n},()=>Array(k).fill(null));
+const L=(lab,k)=>lab.map(l=>[l,...Array(k-1).fill(null)]);
+const ON=["Oui","Non"];
+const ZONES=["A – Chaussures","B – Textile","C – Accessoires","D – Retraits clients","E – Retours / litiges"];
+const POLES=[
+{nom:"Bloc 1 – Recevoir et suivre les commandes",court:"Bloc 1 · Réserve",c:"#ff5a1f",tut:{n:"M. Hugo Lambert",r:"responsable de la réserve",i:"HL"},missions:[
+ {id:"1.1",t:"Réceptionner la livraison",comp:"C1.2 Réceptionner",d:"2 h",p:"fiche de contrôle + réserves",docs:["1","2","3"],
+  sit:"Mardi 19 janvier 2027, 8 h. Le camion vient de livrer 4 cartons. Hugo : « On vérifie tout avant que le livreur reparte. Tu compares la commande, le bon de livraison et ce qu'il y a vraiment dans les cartons. Le moindre problème, on l'écrit. »",
+  tw:["Réponds au quiz pour vérifier que tu connais les documents de la réception (Doc 3).","Compare le bon de commande et le bon de livraison (Doc 1).","Regarde ce qu'Hugo et toi trouvez dans les cartons (Doc 2), puis remplis la fiche de contrôle (Annexe 1).","Écris les réserves sur le bon de livraison du livreur (Doc 3, Annexe 2).","Écris un court message à Hugo pour lui dire ce qui ne va pas (Annexe 2)."],
+  pouce:"Pour la colonne « Écart », fais : quantité reçue − quantité commandée. Si tu trouves un nombre négatif, il manque des articles.",
+  qs:[
+   {id:"q1",t:"Quiz – Les documents de la réception",type:"quiz",res:["3"],comp:"C1.2",pts:2,items:[
+    {q:"Le bon de commande (BC), c'est…",o:["la liste de ce que le magasin a commandé","le papier remis par le livreur avec les cartons","le ticket de caisse du client"],a:0,why:"Le BC est fait par le magasin quand il commande. Le BL arrive avec la livraison."},
+    {q:"Le bon de livraison (BL), c'est…",o:["ce que le magasin a commandé","ce que le livreur dit avoir livré","la facture payée"],a:1,why:"Le BL accompagne la marchandise : on le compare avec le BC et avec ce qu'il y a vraiment dans les cartons."},
+    {q:"Un carton est écrasé. Que fais-tu ?",o:["Je le range vite en réserve","Je vérifie devant le livreur et j'écris une réserve précise sur le BL","Je refuse toute la livraison sans regarder"],a:1,why:"On contrôle devant le livreur et on écrit précisément le problème : « carton n° 2 écrasé »."},
+    {q:"Écrire « sous réserve de déballage » sur le BL…",o:["protège bien le magasin","ne sert à rien : il faut écrire le problème précis","est obligatoire"],a:1,why:"Une réserve doit être précise : quoi, combien, quel carton."},
+    {q:"Pour confirmer ses réserves au transporteur, le magasin a…",o:["24 heures","3 jours (jours fériés non compris)","1 mois"],a:1,why:"Code de commerce, article L133-3 : 3 jours, par lettre recommandée."}]},
+   {id:"a1",t:"Annexe 1 – Fiche de contrôle de la réception",type:"table",cols:["Réf.","Article","Qté BC","Qté BL","Qté reçue","Écart (reçue − BC)","Conforme ?","Problème constaté"],rows:[["SNK-W-42","Sneakers blanches P. 42",null,null,null,null,null,null],["SNK-W-43","Sneakers blanches P. 43",null,null,null,null,null,null],["SWT-N-M","Sweat noir M",null,null,null,null,null,null],["TSH-B-S","T-shirt blanc S",null,null,null,null,null,null],["CAS-N","Casquette noire",null,null,null,null,null,null]],sel:{6:ON},fict:1,res:["1","2"],comp:"C1.2",pts:5,
+    rep:"P. 42 : 6 / 6 / 6, écart 0, conforme. P. 43 : 6 / 6 / 5, écart −1, non conforme (1 paire manquante, carton n° 2 écrasé). Sweat M : 10 / 10 / 10, écart 0, non conforme (1 taché). T-shirt S : 12 / 12 / 12, écart 0, non conforme (reçus noirs TSH-N-S au lieu de blancs : erreur de référence). Casquette : 8 / 6 / 6, écart −2 par rapport au BC (le BL annonce bien 6 : livraison incomplète, 2 casquettes restent à livrer)."},
+   {id:"a2",t:"Annexe 2 – Les réserves que j'écris sur le bon de livraison",type:"texte",hint:"Sois précis : quel carton, quel produit, combien. Termine par la date et « signé ».",res:["2","3"],comp:"C1.2",pts:2,
+    rep:"Exemple : « Carton n° 2 écrasé. Sneakers SNK-W-43 : 5 paires reçues au lieu de 6. 1 sweat SWT-N-M taché (carton n° 3). Le 19/01/2027, signé. » L'erreur de couleur des t-shirts se règle avec l'entrepôt ou le fournisseur (Doc 3)."},
+   {id:"a2m",t:"Annexe 2 – Mon message à Hugo",type:"texte",hint:"2 ou 3 phrases : ce qui manque, ce qui est abîmé, ce qui est faux.",res:["2"],comp:"C1.2",pts:1}]},
+ {id:"1.2",t:"Ranger la réserve",comp:"C1.3 Stocker",d:"2 h",p:"plan de rangement + tri des déchets",docs:["4","5"],
+  sit:"Hugo : « Maintenant, on range ! Chaque produit a sa place dans la réserve. Et attention à ton dos : on utilise le bon matériel. »",
+  tw:["Lis le plan de la réserve (Doc 4).","Indique dans quelle zone tu ranges chaque produit reçu, et pourquoi (Annexe 3).","Réponds au quiz sur le matériel et les bons gestes (Doc 5).","Trie les déchets de la livraison (Annexe 4).","Écris 4 règles pour une réserve propre et sûre (Annexe 4)."],
+  qs:[
+   {id:"a3",t:"Annexe 3 – Où je range ?",type:"table",cols:["Produit","Zone de la réserve","Pourquoi ?"],rows:L(["Sneakers blanches P. 42 (6 boîtes)","Sneakers blanches P. 43 (5 boîtes)","Sweats noirs M en bon état (9)","Sweat noir M taché (1)","Casquettes noires (6)","T-shirts noirs S reçus par erreur (12)","Colis d'une commande client à retirer"],3),sel:{1:ZONES},res:["4"],comp:"C1.3",pts:3,
+    rep:"Sneakers 42 et 43 : A. Sweats en bon état : B. Sweat taché : E (produit abîmé). Casquettes : C. T-shirts noirs reçus par erreur : E (erreur de référence, à retourner). Colis client : D."},
+   {id:"q2",t:"Quiz – Le bon matériel et les bons gestes",type:"quiz",res:["5"],comp:"C1.3",pts:2,items:[
+    {q:"Pour déplacer une palette de 20 cartons…",o:["je porte les cartons un par un","j'utilise un transpalette","j'utilise un escabeau"],a:1,why:"Le transpalette sert à déplacer une palette entière."},
+    {q:"Pour apporter une pile de cartons de chaussures…",o:["un diable (chariot à 2 roues)","un transpalette","je porte toute la pile d'un coup"],a:0,why:"Le diable sert à déplacer une pile de cartons sans se faire mal."},
+    {q:"Une boîte est rangée tout en haut. Je…",o:["grimpe sur les étagères","prends un escabeau ou un marchepied","tire la boîte d'en bas"],a:1,why:"On ne grimpe jamais sur les étagères : risque de chute."},
+    {q:"Pour soulever un carton lourd…",o:["je plie les jambes et je garde le dos droit","je plie le dos, jambes tendues","je le soulève d'un seul bras"],a:0,why:"Jambes pliées, dos droit, charge près du corps : ton dos te dit merci."},
+    {q:"Rotation : quelles boîtes sortent en premier ?",o:["les dernières arrivées","les plus anciennes : premier entré, premier sorti","celles du haut"],a:1,why:"Premier entré, premier sorti : les produits ne restent pas oubliés au fond."}]},
+   {id:"a4",t:"Annexe 4 – Je trie les déchets de la livraison",type:"table",cols:["Déchet","Où va-t-il ?"],rows:L(["Cartons vides","Films plastique d'emballage","Papier de soie des boîtes de chaussures","Cintres en plastique"],2),sel:{1:["Benne cartons (pliés à plat)","Bac plastique","Bac papier","Bac réemploi"]},res:["5"],comp:"C1.3",pts:2,
+    rep:"Cartons : benne cartons (pliés à plat). Films : bac plastique. Papier de soie : bac papier. Cintres : bac réemploi (Doc 5, données fictives)."},
+   {id:"a4b",t:"Annexe 4 – Mes 4 règles pour une réserve propre et sûre",type:"texte",res:["5","4"],comp:"C1.3",pts:2}]},
+ {id:"1.3",t:"Surveiller le stock et préparer les commandes clients",comp:"C1.1 Participer à la passation des commandes fournisseurs · C1.4 Préparer les commandes destinées aux clients",d:"2 h 30",p:"proposition de commande + colis clients",docs:["6","7","4"],
+  sit:"Hugo : « Deux choses ce matin. D'abord, regarde quels produits vont manquer et propose-moi une commande. Ensuite, prépare les 3 commandes internet des clients qui viennent les chercher au magasin. »",
+  tw:["Lis l'état du stock et la règle du magasin (Doc 6).","Pour chaque produit, dis s'il faut commander et calcule la quantité (Annexe 5).","Écris ta proposition de commande à Hugo (Annexe 5).","Lis les commandes clients et la procédure (Doc 7). Prépare et vérifie chaque commande (Annexe 6).","Remplis l'étiquette du colis de Mme Haddad (Annexe 6)."],
+  pouce:"Stock actuel 3 et seuil 4 : 3 est plus petit que 4, donc il faut commander. Quantité = 10 − 3 = 7. Attention : si le stock est égal au seuil, on commande aussi !",
+  qs:[
+   {id:"a5",t:"Annexe 5 – Je surveille le stock",type:"table",cols:["Produit","Stock actuel","Seuil d'alerte","Stock maximum","À commander ?","Quantité à commander"],rows:[["Sneakers blanches P. 40","3","4","10",null,null],["Sneakers blanches P. 41","8","4","10",null,null],["Sneakers blanches P. 44","0","3","8",null,null],["Sweat noir S","2","5","15",null,null],["T-shirt blanc M","14","6","20",null,null],["Casquette blanche","4","4","12",null,null]],sel:{4:ON},fict:1,res:["6"],comp:"C1.1",pts:4,
+    rep:"P. 40 : oui, 10 − 3 = 7. P. 41 : non. P. 44 : oui, 8 − 0 = 8. Sweat S : oui, 15 − 2 = 13. T-shirt M : non. Casquette blanche : oui (stock égal au seuil), 12 − 4 = 8."},
+   {id:"a5b",t:"Annexe 5 – Ma proposition de commande à Hugo",type:"texte",hint:"Exemple de début : « Bonjour Hugo, je propose de commander… »",res:["6"],comp:"C1.1",pts:1},
+   {id:"a6",t:"Annexe 6 – Je prépare les commandes clients",type:"table",cols:["N° commande","Client","Articles à prélever","Zone(s) de la réserve","Tout est là ?"],rows:L(["CC-0118-01","CC-0118-02","CC-0118-03"],5),sel:{4:["Oui","Non – il manque un article"]},res:["7","4","6"],comp:"C1.4",pts:3,
+    rep:"CC-0118-01 (Mme Haddad) : sweat gris L + casquette blanche → zones B et C → oui. CC-0118-02 (M. Weber) : sneakers P. 41 + chaussettes → A et C → oui. CC-0118-03 (Mme Martin) : sneakers P. 44 + t-shirt blanc M → A et B → non : la pointure 44 est à 0 en stock (Doc 6). On ne prépare pas de colis incomplet, on prévient Hugo (Doc 7)."},
+   {id:"a6c",t:"Annexe 6 – L'étiquette du colis CC-0118-01",type:"champs",fields:[{l:"Nom du client"},{l:"N° de commande"},{l:"Nombre d'articles"},{l:"Date limite de retrait"},{l:"Zone de rangement",opt:ZONES}],res:["7"],comp:"C1.4",pts:2,
+    rep:"Mme Lina Haddad · CC-0118-01 · 2 articles · 02/02/2027 (19/01 + 14 jours) · zone D."},
+   {id:"a6d",t:"Annexe 6 – Commande CC-0118-03 : que fais-tu ?",type:"texte",res:["7","6"],comp:"C1.4",pts:1}]}
+]},
+{nom:"Bloc 2 – Mettre en valeur et approvisionner",court:"Bloc 2 · Rayons",c:"#1f5bff",tut:{n:"Mme Jade Morel",r:"responsable visuel et rayons",i:"JM"},missions:[
+ {id:"2.1",t:"Remettre le mur de sneakers au top",comp:"C2.1 Approvisionner, mettre en rayon et ranger · C2.2 Mettre en valeur les produits et l'espace commercial",d:"2 h 30",p:"jeu des erreurs + calcul du réassort",docs:["8","9"],
+  sit:"Mercredi 20 janvier 2027, 9 h 30. Jade : « Le mur de sneakers, c'est la vitrine du magasin. Ce matin, il est en bazar. Trouve tout ce qui ne va pas, et on le remet au top avant l'ouverture ! »",
+  tw:["Lis les règles d'un rayon au top (Doc 8).","Observe la photo du mur (Doc 9) : trouve les 6 erreurs (Annexe 7).","Pour chaque erreur, écris ce que tu fais pour la corriger (Annexe 7).","Calcule le nombre de boîtes à rapporter de la réserve (Annexe 8).","Réponds au quiz des bons réflexes."],
+  pouce:"Regarde bien : les étiquettes de pointure sous les chaussures, les places vides, les couleurs, le sol, les étiquettes prix à droite.",
+  qs:[
+   {id:"a7",t:"Annexe 7 – Le jeu des 6 erreurs",type:"table",cols:["N° sur la photo","Ce qui ne va pas","Ce que je fais"],rows:L(["1","2","3","4","5","6"],3),res:["9","8"],comp:["C2.1","C2.2"],pts:6,
+    rep:"1 : place vide (pointure 41 en rupture) → réassort depuis la réserve. 2 : pointures dans le désordre (43 avant 42) → ranger de la plus petite à la plus grande. 3 : chaussure tachée et abîmée → la retirer de la vente, zone E, prévenir Jade. 4 : étiquette prix manquante → poser l'étiquette 110,00 €. 5 : carton par terre → l'enlever (sécurité, propreté). 6 : chaussure noire au milieu des blanches → remettre chaque modèle à sa place, une couleur par emplacement."},
+   {id:"a8",t:"Annexe 8 – Je calcule le réassort",type:"table",cols:["Pointure","Capacité sur le mur","En rayon","À rapporter de la réserve"],rows:[["40","4","1",null],["41","4","0",null],["42","4","3",null],["43","4","2",null],["TOTAL","","",null]],fict:1,res:["8"],comp:"C2.1",pts:2,
+    rep:"40 : 3. 41 : 4. 42 : 1. 43 : 2. Total : 10 boîtes."},
+   {id:"q3",t:"Quiz – Les bons réflexes en rayon",type:"quiz",res:["8"],comp:["C2.1","C2.2"],pts:2,items:[
+    {q:"Le « facing », c'est…",o:["tourner les produits vers le client, bien alignés","nettoyer la vitrine","compter les produits"],a:0,why:"Facing = les produits sont face au client, alignés au bord de l'étagère."},
+    {q:"Dans quel ordre ranges-tu les pointures ?",o:["au hasard","de la plus petite à la plus grande","les plus vendues d'abord"],a:1,why:"Le client trouve sa taille plus vite."},
+    {q:"Une chaussure est abîmée en rayon…",o:["je la laisse, quelqu'un la prendra","je la retire de la vente et je préviens ma responsable","je la cache derrière les autres"],a:1,why:"Un produit abîmé ne se vend pas : il va en zone E et on l'enregistre."},
+    {q:"Quand fais-tu le réassort ?",o:["avant que le rayon soit vide","seulement quand un client le demande","une fois par mois"],a:0,why:"On anticipe pour éviter la rupture… et le client déçu."}]},
+   {id:"o21",t:"Mise en rayon réelle ou simulée (évaluée en classe)",type:"prof",comp:["C2.1","C2.2"],pts:2}]},
+ {id:"2.2",t:"Prix, étiquettes et paquet cadeau",comp:"C2.3 Participer aux opérations de conditionnement · C2.4 Installer et mettre à jour la signalétique",d:"2 h 30",p:"calculs de prix + contrôle des étiquettes",docs:["10","11","12","13","14"],
+  sit:"Jade : « Les nouveautés arrivent en rayon demain. Calcule leurs prix, vérifie les étiquettes du rayon… et prépare-toi : une cliente veut un paquet cadeau. »",
+  tw:["Calcule le prix de vente TTC de chaque nouveauté (Doc 10 et 11, Annexe 9).","Calcule le prix de vente HT et la TVA (Annexe 9).","Écris ton calcul complet pour le sweat (Annexe 9).","Vérifie les 5 étiquettes relevées en rayon (Doc 12 et 13, Annexe 10).","Remets dans l'ordre les étapes du paquet cadeau (Doc 14, Annexe 11).","Réponds au quiz sur l'affichage des prix."],
+  pouce:"Pour le t-shirt : 12,50 × 2,8 = 35,00 € TTC. Puis 35,00 ÷ 1,20 = 29,166… → 29,17 € HT. TVA = 35,00 − 29,17.",
+  qs:[
+   {id:"a9",t:"Annexe 9 – Mes calculs de prix",type:"table",cols:["Article","Prix d'achat HT","Coefficient","Prix de vente TTC","Prix de vente HT","TVA"],rows:[["T-shirt blanc","12,50 €","2,8",null,null,null],["Sweat à capuche noir","23,00 €","2,6",null,null,null],["Sneakers « Court 54 »","40,00 €","2,75",null,null,null],["Casquette blanche","9,00 €","3",null,null,null]],fict:1,res:["10","11"],comp:"C2.3",pts:6,
+    rep:"T-shirt : 35,00 € TTC ; 29,17 € HT ; TVA 5,83 €. Sweat : 59,80 € TTC ; 49,83 € HT ; TVA 9,97 €. Sneakers : 110,00 € TTC ; 91,67 € HT ; TVA 18,33 €. Casquette : 27,00 € TTC ; 22,50 € HT ; TVA 4,50 €."},
+   {id:"a9b",t:"Annexe 9 – Mon calcul complet pour le sweat",type:"texte",res:["10"],comp:"C2.3",pts:2},
+   {id:"a10",t:"Annexe 10 – Je vérifie les étiquettes du rayon",type:"table",cols:["Étiquette","Problème ?","Ce que je fais"],rows:L(["1","2","3","4","5"],3),sel:{1:["Aucun problème","Prix faux","Étiquette manquante","Promotion terminée","Mauvais produit"]},res:["13","12"],comp:"C2.4",pts:4,
+    rep:"1 : aucun problème. 2 : prix faux (32,00 € affiché, 35,00 € en caisse) → refaire l'étiquette et prévenir Jade. 3 : étiquette manquante → poser une étiquette 27,00 €. 4 : promotion terminée le 10/01 → retirer l'affiche. 5 : mauvais produit (étiquette des chaussettes sur les sacs) → mettre l'étiquette du sac, 30,00 €."},
+   {id:"a11",t:"Annexe 11 – Le paquet cadeau : remets les étapes dans l'ordre",type:"table",cols:["Étape","Son numéro (1 à 5)"],rows:L(["Ajouter le ruban et le sticker du magasin","Enlever l'étiquette prix","Plier et scotcher proprement","Montrer le paquet et le mettre dans un sac avec le ticket cadeau","Choisir un papier à la bonne taille"],2),sel:{1:["1","2","3","4","5"]},res:["14"],comp:"C2.3",pts:2,
+    rep:"Ruban : 4. Enlever l'étiquette : 1. Plier et scotcher : 3. Montrer et mettre dans un sac : 5. Choisir le papier : 2."},
+   {id:"q4",t:"Quiz – L'affichage des prix",type:"quiz",res:["12"],comp:"C2.4",pts:2,items:[
+    {q:"Le prix affiché pour le client est…",o:["HT","TTC","au choix du magasin"],a:1,why:"Le client voit le prix qu'il va vraiment payer : TTC."},
+    {q:"Le client doit connaître le prix…",o:["avant d'acheter, sans le demander","seulement à la caisse","seulement s'il le demande"],a:0,why:"Étiquette sur le produit ou panneau juste à côté."},
+    {q:"Pour une promotion, le magasin affiche…",o:["seulement le nouveau prix","la réduction et le prix de référence","rien de plus"],a:1,why:"Le prix de référence est le prix pratiqué pendant au moins 30 jours avant la réduction."}]}]},
+ {id:"2.3",t:"Lutter contre la démarque et faire l'inventaire",comp:"C2.5 Lutter contre la démarque et participer aux opérations d'inventaire",d:"2 h",p:"inventaire tournant + actions anti-démarque",docs:["15","16"],
+  sit:"Jeudi 21 janvier 2027, 19 h 30. Jade : « Ce soir, inventaire tournant sur 4 produits. On compte, on compare avec l'ordinateur et on cherche d'où viennent les écarts. Chaque produit perdu, c'est de l'argent perdu pour le magasin ! »",
+  tw:["Lis le Doc 15 sur la démarque.","Réponds au quiz : démarque connue ou inconnue ?","Calcule les écarts et leur valeur (Doc 16, Annexe 12).","Trouve le total et le produit qui coûte le plus cher au magasin (Annexe 12).","Propose 3 actions pour réduire la démarque (Annexe 13)."],
+  pouce:"Écart = quantité comptée − stock informatique. Pour les sneakers : 34 − 36 = −2. Valeur = −2 × 40,00 = −80,00 €.",
+  qs:[
+   {id:"q5",t:"Quiz – Démarque connue ou inconnue ?",type:"quiz",res:["15"],comp:"C2.5",pts:2,items:[
+    {q:"Un sweat taché est retiré de la vente et enregistré.",o:["Démarque connue","Démarque inconnue"],a:0,why:"On sait ce qui s'est passé et on l'a enregistré."},
+    {q:"Il manque 2 paires au comptage et personne ne sait pourquoi.",o:["Démarque connue","Démarque inconnue"],a:1,why:"L'écart apparaît à l'inventaire, sans explication."},
+    {q:"Une casquette a été volée : le vol a été vu et enregistré.",o:["Démarque connue","Démarque inconnue"],a:0,why:"Le vol est constaté : c'est de la démarque connue."},
+    {q:"Une erreur à la réception n'a jamais été remarquée.",o:["Démarque connue","Démarque inconnue"],a:1,why:"Personne ne l'a vue : elle apparaîtra comme un écart inexpliqué."}]},
+   {id:"a12",t:"Annexe 12 – Inventaire tournant",type:"table",cols:["Produit","Stock informatique","Quantité comptée","Écart","Prix d'achat HT","Valeur de l'écart"],rows:[["Sneakers « Court 54 »","36","34",null,"40,00 €",null],["Sweat à capuche noir","20","20",null,"23,00 €",null],["T-shirt blanc","45","41",null,"12,50 €",null],["Casquette blanche","18","15",null,"9,00 €",null]],fict:1,res:["16","15"],comp:"C2.5",pts:4,
+    rep:"Sneakers : −2 ; −80,00 €. Sweat : 0 ; 0,00 €. T-shirt : −4 ; −50,00 €. Casquette : −3 ; −27,00 €."},
+   {id:"a12b",t:"Annexe 12 – Le bilan",type:"champs",fields:[{l:"Valeur totale des écarts"},{l:"Le produit qui a le plus gros écart en nombre"},{l:"Le produit qui coûte le plus cher au magasin (en valeur)"}],res:["16"],comp:"C2.5",pts:1,
+    rep:"Total : −157,00 €. En nombre : le t-shirt (−4). En valeur : les sneakers (−80,00 €)."},
+   {id:"a13",t:"Annexe 13 – Mes 3 actions pour réduire la démarque",type:"texte",res:["15"],comp:"C2.5",pts:2}]}
+]},
+{nom:"Bloc 3 – Conseiller et accompagner le client",court:"Bloc 3 · Client",c:"#9b4dff",tut:{n:"Mme Léa Fontaine",r:"responsable du magasin",i:"LF"},missions:[
+ {id:"3.1",t:"Préparer mon poste et accueillir",comp:"C3.1 Préparer son environnement de travail · C3.2 Prendre contact avec le client",d:"2 h",p:"check-list du poste + phrases d'accueil",docs:["17","18"],
+  sit:"Samedi 23 janvier 2027, 9 h 15. Léa : « Samedi, c'est le jour où il y a le plus de monde. Avant 10 h, ton poste doit être prêt. Et chaque client doit se sentir le bienvenu dès qu'il entre. »",
+  tw:["Remplis ta check-list avant l'ouverture (Doc 17, Annexe 14).","Réponds au quiz sur l'accueil (Doc 18).","Écris 2 phrases d'accueil adaptées (Annexe 15).","Joue l'accueil avec un camarade, puis échangez les rôles."],
+  qs:[
+   {id:"a14",t:"Annexe 14 – Ma check-list avant l'ouverture",type:"table",cols:["Je vérifie…","Pourquoi c'est important ?","Fait ✔"],rows:L(["Ma tenue, mon badge, mon téléphone rangé","Le terminal de paiement (TPE)","Le terminal mobile / la tablette de vente","Les sacs, les rouleaux de tickets, le papier cadeau","Le fond de caisse"],3),sel:{2:["✔"]},res:["17"],comp:"C3.1",pts:3},
+   {id:"q6",t:"Quiz – L'accueil",type:"quiz",res:["18"],comp:"C3.2",pts:2,items:[
+    {q:"Un client entre dans le magasin. Tu…",o:["continues de ranger sans le regarder","le regardes, souris et dis « Bonjour »","attends qu'il te parle"],a:1,why:"Les 3 S : sourire, saluer, regarder."},
+    {q:"Quelle phrase pour aborder un client devant le mur de sneakers ?",o:["« Je peux vous aider ? »","« Ce modèle existe aussi en blanc et vert, vous cherchez pour vous ? »","« Vous voulez quoi ? »"],a:1,why:"Une phrase sur le produit ouvre la discussion. « Je peux vous aider ? » amène souvent « Non, je regarde »."},
+    {q:"Un client est pressé…",o:["tu lui présentes toute la collection","tu vas à l'essentiel, rapidement","tu le fais attendre"],a:1,why:"On s'adapte au client."},
+    {q:"Ton téléphone personnel pendant le service…",o:["je le garde à la main","il reste rangé","je réponds entre deux clients"],a:1,why:"Tu restes disponible pour les clients."}]},
+   {id:"a15",t:"Annexe 15 – Mes phrases d'accueil",type:"champs",fields:[{l:"Pour un client seul qui regarde les sweats",long:1},{l:"Pour une famille avec un enfant devant le mur de sneakers",long:1}],res:["18"],comp:"C3.2",pts:2},
+   {id:"o31",t:"Jeu de rôle : l'accueil (évalué en classe)",type:"prof",comp:["C3.1","C3.2"],pts:2}]},
+ {id:"3.2",t:"Conseiller le client",comp:"C3.3 Accompagner le parcours client dans un contexte omnicanal",d:"3 h",p:"plan de découverte + arguments + solution",docs:["19","20","21","25"],
+  sit:"Léa : « Une cliente cherche des sneakers pour son fils, mais sa pointure n'est plus en magasin. Ne la laisse pas repartir les mains vides : conseille-la et trouve une solution ! »",
+  tw:["Lis ta fiche client (Doc 20) et note la lettre (Annexe 16).","Prépare 4 questions pour découvrir le besoin (Doc 19, Annexe 16).","Prépare 3 arguments pour les sneakers « Court 54 » (Doc 21, Annexe 17).","La pointure 38 manque : écris ce que tu proposes à Mme Roux (Doc 19, Annexe 18).","Oriente les clients dans le magasin (Doc 25, Annexe 19).","Joue la scène de conseil avec un camarade."],
+  pouce:"Pour un argument : prends une ligne de la fiche produit, puis demande-toi « Et alors, ça sert à quoi pour le client ? ». Exemple : semelle antidérapante → il ne glisse pas dans la cour du collège.",
+  qs:[
+   {id:"a16f",t:"Annexe 16 – Ma fiche client",type:"champs",fields:[{l:"Fiche client",opt:["A","B","C"]}],res:["20"],comp:"C3.3",pts:0},
+   {id:"a16",t:"Annexe 16 – Mes questions pour découvrir le besoin",type:"table",cols:["Je veux savoir…","Ma question","Type de question"],rows:L(["Pour qui ?","Pour quel usage ?","Quelle taille, quelle couleur ?","Quel budget ?"],3),sel:{2:["Ouverte","Fermée","Alternative"]},res:["19","20"],comp:"C3.3",pts:3},
+   {id:"a17",t:"Annexe 17 – Mes 3 arguments",type:"table",cols:["Caractéristique (Doc 21)","Ce que ça apporte au client"],rows:B(3,2),res:["21","19"],comp:"C3.3",pts:3},
+   {id:"a18",t:"Annexe 18 – La pointure 38 blanche est épuisée : ce que je dis à Mme Roux",type:"texte",res:["19","20"],comp:"C3.3",pts:2,
+    rep:"Attendu : regarder le stock sur la tablette ; proposer de commander les blanches en 38 sur le site (livraison à domicile ou retrait gratuit au magasin) ; ou proposer le coloris blanc/vert disponible en magasin en 38 ; proposer les chaussettes en complément (Doc 19 et 21)."},
+   {id:"a19",t:"Annexe 19 – J'oriente le client",type:"table",cols:["Demande du client","Zone du magasin","Ce que je dis et ce que je fais"],rows:L(["« Je viens chercher ma commande internet. »","« Où sont les casquettes ? »","« Je peux essayer ce sweat ? »","« Vous avez des sneakers pour enfant ? »"],3),res:["25"],comp:"C3.3",pts:2,
+    rep:"Commande internet : caisse + point retrait. Casquettes : accessoires (au centre). Essayer un sweat : cabines d'essayage (à gauche de l'entrée). Sneakers enfant : mur de sneakers au fond. On accompagne le client plutôt que de montrer du doigt."},
+   {id:"o32",t:"Jeu de rôle : le conseil (évalué en classe)",type:"prof",comp:"C3.3",pts:3}]},
+ {id:"3.3",t:"Encaisser et gérer une réclamation",comp:"C3.4 Finaliser la prise en charge du client · C3.5 Recevoir les réclamations courantes",d:"3 h",p:"encaissement + fiche réclamation",docs:["22","23","24"],
+  sit:"Léa : « Fin de journée, la caisse est à toi : tu encaisses, tu proposes notre carte de fidélité… et deux clients mécontents arrivent. Reste calme, on est une équipe. »",
+  tw:["Calcule le ticket de M. Petit et la monnaie à rendre (Doc 22, Annexe 20).","Écris ta phrase pour proposer la carte de fidélité et ta phrase pour prendre congé (Annexe 21).","Lis les 2 réclamations et ce que dit la loi (Doc 23 et 24), puis réponds au quiz.","Écris ce que tu dis à M. Bernard (Annexe 22).","Remplis la fiche réclamation pour Léa (Annexe 22)."],
+  pouce:"M. Petit achète 1 t-shirt blanc, 1 casquette blanche et 1 sweat noir (tu as calculé leurs prix en mission 2.2). Pour rendre la monnaie, compte à partir du total jusqu'à 130 €.",
+  qs:[
+   {id:"a20",t:"Annexe 20 – Le ticket de M. Petit",type:"champs",fields:[{l:"Prix du t-shirt + prix de la casquette + prix du sweat = total à payer",long:1},{l:"M. Petit paie en espèces avec 130 € : monnaie à rendre"},{l:"Comment je rends la monnaie (billets et pièces)",long:1}],res:["22","10","11"],comp:"C3.4",pts:3,
+    rep:"35,00 + 27,00 + 59,80 = 121,80 €. 130,00 − 121,80 = 8,20 €. Par exemple : un billet de 5 €, une pièce de 2 €, une pièce de 1 €, une pièce de 20 centimes."},
+   {id:"a21",t:"Annexe 21 – Fidéliser et prendre congé",type:"champs",fields:[{l:"Ma phrase pour proposer la carte de fidélité",long:1},{l:"Ma phrase pour prendre congé",long:1}],res:["22"],comp:"C3.4",pts:2},
+   {id:"q7",t:"Quiz – Les réclamations",type:"quiz",res:["23","24"],comp:"C3.5",pts:3,items:[
+    {q:"M. Bernard : ses sneakers achetées il y a 3 semaines se décollent. La loi…",o:["ne prévoit rien, tant pis pour lui","prévoit une garantie légale de conformité de 2 ans : réparation ou remplacement","oblige à lui offrir une deuxième paire"],a:1,why:"Garantie légale de conformité : 2 ans, réparation ou remplacement gratuit."},
+    {q:"Mme Klein n'aime plus son sweat acheté hier en magasin. La loi oblige-t-elle le magasin à le reprendre ?",o:["Oui, elle a 14 jours de rétractation","Non : en magasin, ce n'est pas obligatoire, sauf si le magasin le propose","Oui, toujours"],a:1,why:"Le délai de rétractation de 14 jours concerne les achats à distance (internet, téléphone), pas les achats en magasin."},
+    {q:"D'après la politique du magasin (Doc 24), Mme Klein peut…",o:["échanger son sweat ou avoir un avoir : elle a le ticket, c'est dans les 30 jours, il n'a pas été porté","être remboursée sans ticket","rien du tout"],a:0,why:"Elle remplit les 3 conditions du Doc 24."},
+    {q:"Face à un client en colère, tu commences par…",o:["l'écouter sans le couper","lui dire qu'il a tort","partir chercher un collègue sans rien dire"],a:0,why:"Écouter calme le client et t'aide à comprendre le problème."},
+    {q:"Tu ne peux pas régler le problème toi-même…",o:["tu dis au client de revenir plus tard","tu transmets à ta responsable et tu expliques au client ce qui va se passer","tu fais comme si tu n'avais rien entendu"],a:1,why:"Transmettre fait partie du travail. Le client doit savoir ce qui va se passer."}]},
+   {id:"a22",t:"Annexe 22 – Ce que je dis à M. Bernard",type:"texte",hint:"Utilise les 5 étapes du Doc 23.",res:["23"],comp:"C3.5",pts:2},
+   {id:"a22b",t:"Annexe 22 – Fiche réclamation pour Léa",type:"champs",fields:[{l:"Nom du client"},{l:"Produit et date d'achat"},{l:"Problème"},{l:"Ce que j'ai dit au client",long:1},{l:"Ce que Léa doit faire",long:1}],res:["23","24"],comp:"C3.5",pts:2},
+   {id:"o33",t:"Simulation caisse + réclamation (évaluée en classe)",type:"prof",comp:["C3.4","C3.5"],pts:2}]}
+]}];
+const COMPT={"C1.1":"Participer à la passation des commandes fournisseurs","C1.2":"Réceptionner","C1.3":"Stocker","C1.4":"Préparer les commandes destinées aux clients","C2.1":"Approvisionner, mettre en rayon et ranger selon la nature des produits","C2.2":"Mettre en valeur les produits et l'espace commercial","C2.3":"Participer aux opérations de conditionnement des produits","C2.4":"Installer et mettre à jour la signalétique","C2.5":"Lutter contre la démarque et participer aux opérations d'inventaire","C3.1":"Préparer son environnement de travail","C3.2":"Prendre contact avec le client","C3.3":"Accompagner le parcours client dans un contexte omnicanal","C3.4":"Finaliser la prise en charge du client","C3.5":"Recevoir les réclamations courantes"};
+const COMP={
+"C1.1":"surveiller le stock et calculer la quantité à commander",
+"C1.2":"contrôler une livraison et écrire des réserves précises",
+"C1.3":"ranger la réserve au bon endroit, avec le bon matériel, en sécurité",
+"C1.4":"préparer et vérifier une commande client à retirer",
+"C2.1":"remplir le rayon (réassort) et ranger les tailles dans l'ordre",
+"C2.2":"repérer ce qui ne va pas en rayon et le rendre propre et attractif",
+"C2.3":"calculer un prix de vente et faire un paquet cadeau",
+"C2.4":"vérifier les étiquettes prix et l'affichage des promotions",
+"C2.5":"calculer un écart d'inventaire et proposer des actions contre la démarque",
+"C3.1":"préparer mon poste (tenue, matériel, caisse) avant l'ouverture",
+"C3.2":"accueillir le client avec le sourire et la bonne phrase",
+"C3.3":"découvrir le besoin, conseiller, trouver une solution si le produit manque et orienter le client",
+"C3.4":"encaisser, rendre la monnaie, proposer la fidélité et prendre congé",
+"C3.5":"écouter un client mécontent, proposer une solution simple ou transmettre"};
+const CPOLE=c=>c.startsWith("C1")?0:c.startsWith("C2")?1:2;
+const COMPORT=["Je suis à l'heure et je respecte les consignes","J'ai une tenue et un langage professionnels","Je suis poli(e) et souriant(e) avec les clients et l'équipe","J'écoute avec attention","Je travaille en équipe et j'aide mes camarades","Je vérifie mon travail avant de dire « c'est fini »"];
+const FREQ=["Pas encore","Parfois","Souvent","Toujours"];
+const BILAN=[["b1","La mission que j'ai le mieux réussie et pourquoi"],["b2","La mission la plus difficile pour moi et pourquoi"],["b3","Ce que je dois retravailler avant le prochain scénario"],["b4","Ce que je vais réutiliser pendant ma prochaine PFMP"]];
+
+/* ===================== MOTEUR ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r2=n=>Math.round(n*2)/2;
+const fmt=n=>String(r2(n)).replace(".",",");
+const lvl=s=>s==null?NE:[...NIV].reverse().find(n=>s>=n.min);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const comps=q=>[].concat(q.comp);
+const MS=[],QS=[];
+POLES.forEach((p,pi)=>p.missions.forEach(m=>{m.pi=pi;m.k=MS.length;MS.push(m);m.qs.forEach((q,qi)=>{q.m=m;q.num=m.id+"."+String.fromCharCode(97+qi);QS.push(q)})}));
+const SQ=QS.filter(q=>q.type!=="prof"&&q.pts>0);
+const KEY="epc_"+CFG.id,PKEY="epc_prof_"+CFG.id;
+let st=load(KEY,{nom:"",prenom:"",date:"",rep:{}});if(!st.rep)st.rep={};
+const save=()=>{if(!store(KEY,st))toast("Mémoire du navigateur pleine : télécharge ton PDF pour ne rien perdre.")};
+const filled=v=>Array.isArray(v)?v.some(x=>Array.isArray(x)?x.some(filled):filled(x)):!!(v!=null&&String(v).trim());
+const qzN=(q,rep)=>(rep[q.id]||[]).filter(x=>x!=null).length;
+const qzOK=(q,rep)=>q.items.filter((it,i)=>(rep[q.id]||[])[i]===it.a).length;
+const done=(q,rep=st.rep)=>q.type==="quiz"?qzN(q,rep)===q.items.length:filled(rep[q.id]);
+
+let DL=null;
+try{if(window.claude&&typeof window.claude.use==="function")window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}catch(e){}
+async function saveFile(name,data,mime){
+  if(DL){try{await DL.save({filename:name,data});return true}catch(e){if(e&&e.code==="declined")return false}}
+  try{const u=URL.createObjectURL(new Blob([data],{type:mime}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},4000);return true}catch(e){return false}
+}
+const toastEl=$("#toast");let tT;
+function toast(t){toastEl.textContent=t;toastEl.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove("on"),2800)}
+const JOKES=["But ! ⚽","Panier à 3 points 🏀","Le coach valide.","Hugo dit : propre.","Record personnel battu !","Zéro faute, zéro carton rouge.","Échauffement terminé, on accélère !","Ça, c'est un geste de pro.","Tu cours plus vite qu'un sprinteur 🏃","Jade valide le facing.","Le client repart content. Toi aussi.","Smash ! 🎾","Passe décisive.","Tu joues collectif, bravo."];
+const RANKS=[[0,"ROOKIE"],[25,"TITULAIRE"],[50,"CAPITAINE"],[75,"MVP"],[100,"LÉGENDE"]];
+const bub=$("#bub"),cad=$("#jersey");
+let SND=load(KEY+"_snd",false),AC=null;
+function snd(ok){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[523,659,784]:[220,180]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?"triangle":"square";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.12,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.16);o.connect(g).connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.18)})}catch(e){}}
+const sndB=$("#snd");const sndUI=()=>{sndB.textContent=SND?"🔊 Son":"🔇 Son";sndB.setAttribute("aria-pressed",SND)};sndUI();
+sndB.addEventListener("click",()=>{SND=!SND;store(KEY+"_snd",SND);sndUI();snd(true)});
+function say(t){bub.textContent=t;cad.classList.remove("hop");void cad.getBBox();cad.classList.add("hop")}
+$("#tick").textContent=(MS.map(m=>"Mission "+m.id+" · "+m.t).join("  ★  ")+"  ★  ").repeat(2);
+const cv=$("#conf"),cx=cv.getContext("2d");
+function confetti(n=140){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  cv.width=innerWidth;cv.height=innerHeight;const C=["#3dff8b","#ff5a1f","#1f5bff","#9b4dff","#0d0d0e","#f2f2ee"];
+  const P=Array.from({length:n},()=>({x:innerWidth/2+(Math.random()-.5)*240,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,r:Math.random()*6+4,c:C[Math.random()*6|0],a:Math.random()*6}));
+  let t=0;const step=()=>{cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);cx.restore()});if(++t<150)requestAnimationFrame(step);else cx.clearRect(0,0,cv.width,cv.height)};step();
+}
+
+/* ===== vues élève ===== */
+let V=load(KEY+"_v",{t:"acc",m:0});
+const TABS=[["acc","🏟️ Accueil"],["p0","📦 "+POLES[0].court],["p1","👟 "+POLES[1].court],["p2","🤝 "+POLES[2].court],["bil","⭐ Bilan"],["dep","🚀 Dépôt"]];
+const pDone=pi=>MS.filter(m=>m.pi===pi).every(m=>m.qs.filter(q=>q.type!=="prof").every(q=>done(q)));
+function renderTabs(){
+  const cur=V.t==="m"?"p"+MS[V.m].pi:V.t;
+  $("#tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" data-t="${k}" aria-selected="${k===cur}">${esc(l)}${k[0]==="p"&&pDone(+k[1])?' <span class="ok">✔</span>':""}</button>`).join("");
+}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const k=b.dataset.t;if(k[0]==="p")go({t:"m",m:MS.findIndex(m=>m.pi===+k[1])});else go({t:k})});
+function go(v){V=Object.assign({m:V.m},v);store(KEY+"_v",V);renderTabs();render();$("#tabs").scrollIntoView({behavior:"smooth",block:"start"})}
+function render(){({acc:renderAcc,m:renderMission,bil:renderBilan,dep:renderDep})[V.t]()}
+const chip=d=>DOCS[d]?`<button class="chip" data-res="${d}">📄 ${esc(DOCS[d].t.split(" – ")[0])}</button>`:"";
+
+function renderAcc(){
+  $("#view").innerHTML=`<section class="card"><h2>Ta carte de joueur</h2><div class="id">
+   <label class="f"><span>Nom</span><input type="text" data-id="nom" value="${esc(st.nom)}" autocomplete="family-name"></label>
+   <label class="f"><span>Prénom</span><input type="text" data-id="prenom" value="${esc(st.prenom)}" autocomplete="given-name"></label>
+   <label class="f"><span>Date de début du scénario</span><input type="date" data-id="date" value="${esc(st.date)}"></label></div></section>
+  <section class="card"><h2>Contexte professionnel</h2>
+   <p>Tu commences une période de stage comme équipier(ère) de vente au magasin <strong>adidas Originals de Nancy</strong>, dans le centre commercial Saint-Sébastien. adidas est une grande marque de sport : sneakers, vêtements et accessoires.</p>
+   <p>Pendant ces semaines, tu vas travailler à la réserve, dans les rayons et avec les clients. Trois responsables vont t'entraîner, chacun dans son domaine. Ton objectif : devenir un membre à part entière de l'équipe.</p>
+   <div class="sit" style="--pc:${POLES[2].c}"><div class="av">LF</div><div class="say"><b>Mme Léa Fontaine, responsable du magasin ${FICT}</b><p style="margin:4px 0 0">Lundi 18 janvier 2027, 9 h. Léa t'accueille dans la réserve :</p><i>« Bienvenue dans l'équipe ! Ici, on joue collectif. Tu vas travailler avec Hugo à la réserve, avec Jade dans les rayons, et avec moi auprès des clients. Chacun te confiera trois missions. Prêt(e) ? »</i></div></div>
+   <div class="dchips">${["A","B","C"].map(chip).join("")}</div></section>
+  <section class="card"><h2>Comment marche ton dossier</h2><p>Tu vas réaliser <strong>9 missions</strong>, réparties dans les <strong>3 blocs</strong> du CAP EPC. Chaque mission terminée te rapporte une médaille 🏅 et fait grimper ton statut : Rookie → Titulaire → Capitaine → MVP → Légende.</p>
+   <div class="tw"><table class="g"><tr><th>Repère</th><th>À quoi ça sert ?</th></tr>
+   ${[["Situation","Ce qui se passe dans le magasin et ce que ton tuteur ou ta tutrice te demande."],["Ton travail","Les étapes à faire dans l'ordre. Coche-les quand c'est fait."],["Docs 📄","Les documents pour t'aider. Bouton 📄 à côté de chaque question, ou 📚 Docs en bas à droite."],["Annexes","Ce que tu remplis directement dans la page. C'est ton travail rendu à ton enseignante."],["Quiz","Tu cliques sur la réponse que tu choisis. Elle est enregistrée et tu peux la changer jusqu'au dépôt. Ton enseignante corrige ensuite."],["Coup de pouce 🆘","Une aide si tu es bloqué(e). Seulement si besoin."],["Bilan ⭐","À la fin : tu dis ce que tu sais faire, compétence par compétence."]].map(r=>`<tr><td class="fx">${r[0]}</td><td style="padding:8px">${r[1]}</td></tr>`).join("")}</table></div>
+   <p>Ton travail est <strong>enregistré automatiquement</strong> dans ce navigateur. À la fin, tu télécharges ton PDF et tu le déposes (onglet 🚀 Dépôt).</p>
+   <p class="warn"><strong>Attention.</strong> adidas et son magasin Originals de Nancy existent vraiment. Les informations sur l'entreprise viennent de sources citées dans les documents. Mais les personnes, les commandes, les prix d'achat, les stocks, les clients et les procédures de ce dossier sont <strong>inventés pour la classe</strong> : ils portent la mention ${FICT}. Le modèle « Court 54 » n'existe pas. Ce dossier n'est pas un document de l'entreprise adidas.</p></section>
+  <div class="nav"><span></span><button class="btn" data-go="m0">Coup d'envoi : mission 1.1 →</button></div>`;
+}
+function cellIn(q,r,c,val){
+  const o=q.sel&&q.sel[c];
+  if(o)return `<select data-q="${q.id}" data-r="${r}" data-c="${c}" aria-label="${esc(q.cols[c])}"><option value=""></option>${o.map(x=>`<option ${x===val?"selected":""}>${esc(x)}</option>`).join("")}</select>`;
+  return `<textarea data-q="${q.id}" data-r="${r}" data-c="${c}" aria-label="${esc(q.cols[c])}">${esc(val||"")}</textarea>`;
+}
+function tRows(q,rep=st.rep){const v=rep[q.id]||[];const n=Math.max(q.rows.length,v.length);return Array.from({length:n},(_,r)=>q.rows[r]||Array(q.cols.length).fill(null))}
+function qHTML(q){
+  const v=st.rep[q.id];
+  const res=(q.res||[]).map(chip).join("");
+  let inp="";
+  if(q.type==="texte")inp=`<textarea data-q="${q.id}" aria-label="${esc(q.t)}" placeholder="Écris ta réponse ici…">${esc(v||"")}</textarea>`;
+  if(q.type==="champs")inp=`<div class="fields">${q.fields.map((f,i)=>{const x=(v||[])[i]||"";return `<label class="f"><span>${esc(f.l)}</span>${f.opt?`<select data-q="${q.id}" data-i="${i}"><option value=""></option>${f.opt.map(o=>`<option ${o===x?"selected":""}>${esc(o)}</option>`).join("")}</select>`:f.long?`<textarea data-q="${q.id}" data-i="${i}">${esc(x)}</textarea>`:`<input type="text" data-q="${q.id}" data-i="${i}" value="${esc(x)}">`}</label>`}).join("")}</div>`;
+  if(q.type==="table"){const rows=tRows(q);inp=`<div class="tw"><table class="g"><thead><tr>${q.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((row,r)=>`<tr>${row.map((cell,c)=>cell!=null?`<td class="fx">${esc(cell)}</td>`:`<td>${cellIn(q,r,c,((v||[])[r]||[])[c])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${q.add?`<button class="add" data-add="${q.id}">+ Ajouter une ligne</button>`:""}`}
+  if(q.type==="quiz"){const a=v||[];const n=qzN(q,st.rep);inp=`<div class="qz">${q.items.map((it,i)=>{const c=a[i];return `<div class="qi"><p>${i+1}. ${esc(it.q)}</p><div class="ops" role="radiogroup">${it.o.map((o,k)=>`<button class="opt ${c===k?"sel":""}" role="radio" aria-checked="${c===k}" data-qz="${q.id}" data-i="${i}" data-o="${k}">${c===k?"●":"○"} ${esc(o)}</button>`).join("")}</div></div>`}).join("")}<p class="score">${n===q.items.length?"✅ Toutes tes réponses sont enregistrées. Tu peux encore les changer jusqu'au dépôt.":`${n} / ${q.items.length} réponses choisies`}</p></div>`}
+  if(q.type==="image")inp=`<div class="up">${v?`<img src="${esc(v)}" alt="Image ajoutée">`:""}<label class="btn alt" style="display:inline-flex;align-items:center">📷 ${v?"Changer l'image":"Ajouter une image"}<input type="file" accept="image/*" data-img="${q.id}" hidden></label>${v?`<button class="add" data-rmimg="${q.id}">Retirer</button>`:""}</div>`;
+  return `<div class="q" id="q-${q.id}"><div class="qh"><span class="qn">${q.m.id}</span><span class="qt">${esc(q.t)}${q.fict?` ${FICT}`:""}</span></div>${q.hint?`<p class="hint">${esc(q.hint)}</p>`:""}${res?`<div class="res">${res}</div>`:""}${inp}</div>`;
+}
+function renderMission(){
+  const m=MS[V.m],p=POLES[m.pi];const sib=MS.filter(x=>x.pi===m.pi);
+  const tw=st.rep["tw_"+m.id]||[];
+  $("#view").innerHTML=`<div style="--pc:${p.c}"><div class="mtabs">${sib.map(x=>`<button class="mtab" data-m="${x.k}" aria-current="${x.k===m.k}">Mission ${x.id}</button>`).join("")}</div>
+  <div class="mh"><span class="aisle">${esc(p.nom)}</span><h2>Mission ${m.id} – ${esc(m.t)}</h2>
+  <div class="meta"><span>🎯 ${esc(m.comp)}</span><span>⏱ Durée indicative : ${esc(m.d)}</span><span>📦 Production : ${esc(m.p)}</span></div></div>
+  <div class="sit"><div class="av">${p.tut.i}</div><div class="say"><b>Situation · ${esc(p.tut.n)}, ${esc(p.tut.r)}</b>${esc(m.sit)}</div></div>
+  <section class="card work"><h3 style="font-size:22px;margin-bottom:6px">Ton travail</h3><ol>${m.tw.map((t,i)=>`<li><input type="checkbox" data-tw="${m.id}" data-i="${i}" ${tw[i]?"checked":""} aria-label="Étape ${i+1} faite"><span><strong>${i+1}.</strong> ${esc(t)}</span></li>`).join("")}</ol>
+  <div class="dchips">${m.docs.map(chip).join("")}</div></section>
+  ${m.pouce?`<details class="pouce"><summary>🆘 Coup de pouce</summary><p style="margin:8px 0 0">${esc(m.pouce)}</p></details>`:""}
+  <section class="card">${m.qs.filter(q=>q.type!=="prof").map(qHTML).join("")}</section>
+  <div class="nav">${m.k>0?`<button class="btn alt" data-go="m${m.k-1}">← Mission ${MS[m.k-1].id}</button>`:`<button class="btn alt" data-go="acc">← Accueil</button>`}${m.k<MS.length-1?`<button class="btn" data-go="m${m.k+1}">Mission ${MS[m.k+1].id} →</button>`:`<button class="btn" data-go="bil">Mon bilan ⭐</button>`}</div></div>`;
+}
+function renderBilan(){
+  $("#view").innerHTML=`<div class="mh"><span class="aisle">Fin de dossier</span><h2>Mon auto-évaluation</h2><p class="muted">Pour chaque compétence, choisis ton niveau : Novice (je découvre) · Débrouillé (je fais avec de l'aide) · Averti (je fais seul(e)) · Expert (je fais et je peux l'expliquer à un camarade).</p></div>
+  ${POLES.map((p,pi)=>`<section class="card" style="--pc:${p.c}"><h2>${esc(p.nom)}</h2>${Object.keys(COMP).filter(k=>CPOLE(k)===pi).map(k=>{const m=MS.find(x=>x.qs.some(q=>comps(q).includes(k)));return `<div class="ae"><div><strong>${k} ${esc(COMPT[k])}</strong>${m?` <span class="muted">(mission ${m.id})</span>`:""}<br>Je suis capable de ${esc(COMP[k])}.</div><div class="lv" role="radiogroup">${AE.map((a,i)=>`<label><input type="radio" name="ae_${k}" data-ae="${k}" value="${i}" ${st.rep["ae_"+k]===i?"checked":""}>${esc(a)}</label>`).join("")}</div></div>`}).join("")}</section>`).join("")}
+  <section class="card"><h2>Mon attitude pro</h2>${COMPORT.map((c,i)=>`<div class="ae"><div><strong>${esc(c)}</strong></div><div class="lv" role="radiogroup">${FREQ.map((f,j)=>`<label><input type="radio" name="cp${i}" data-cp="${i}" value="${j}" ${st.rep["cp_"+i]===j?"checked":""}>${f}</label>`).join("")}</div></div>`).join("")}</section>
+  <section class="card"><h2>Mon bilan</h2><div class="fields">${BILAN.map(([k,l])=>`<label class="f"><span>${esc(l)} :</span><textarea data-b="${k}">${esc(st.rep[k]||"")}</textarea></label>`).join("")}</div></section>
+  <div class="nav"><button class="btn alt" data-go="m${MS.length-1}">← Mission 3.3</button><button class="btn" data-go="dep">Je dépose mon travail 🚀</button></div>`;
+}
+function renderDep(){
+  const miss=SQ.filter(q=>!done(q));const ms=[...new Set(miss.map(q=>q.m.id))];
+  $("#view").innerHTML=`<div class="mh"><span class="aisle">Fin du match</span><h2>Je dépose mon travail</h2><p class="muted">Deux étapes et c'est dans les filets.</p></div>
+  <section class="card"><div class="steps">
+    <div class="step"><div><h3>Je télécharge mon dossier en PDF</h3>
+      <p>${miss.length?`<span class="miss">${miss.length} annexe${miss.length>1?"s":""} encore vide${miss.length>1?"s":""} (missions ${ms.join(", ")}).</span> Tu peux quand même télécharger.`:"Toutes les annexes sont remplies, bravo ! 🎉"}</p>
+      <button class="btn go" id="pdf">⬇️ Télécharger mon PDF</button></div></div>
+    <div class="step"><div><h3>Je le dépose sur le nuage de la classe</h3>
+      <p>Ouvre le dossier de dépôt sur le nuage, puis <strong>glisse ton PDF dans la page</strong> ou clique sur le bouton d'envoi pour le choisir. Ton fichier s'appelle déjà <strong>NOM_Prenom_${CFG.court}.pdf</strong> : ne change pas son nom.</p>
+      ${CFG.depot?`<a class="btn" href="${esc(CFG.depot)}" target="_blank" rel="noopener">☁️ Ouvrir le nuage de dépôt</a><p class="url">${esc(CFG.depot)}</p>`:`<p class="warn">Le lien du nuage de dépôt n'est pas encore en place : ton enseignante te le donnera.</p>`}</div></div>
+  </div></section>
+  <div class="nav"><button class="btn alt" data-go="bil">← Mon bilan</button></div>`;
+}
+const view=$("#view");
+view.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){const k=g.dataset.go;if(k[0]==="m")go({t:"m",m:+k.slice(1)});else go({t:k});if(k==="dep")say("Dernière ligne droite ! Pense à ton PDF.");return}
+  const mt=e.target.closest("[data-m]");if(mt){go({t:"m",m:+mt.dataset.m});return}
+  const r=e.target.closest("[data-res]");if(r){openRes(r.dataset.res);return}
+  const z=e.target.closest("[data-qz]");if(z&&!z.disabled){const q=QS.find(x=>x.id===z.dataset.qz),i=+z.dataset.i,o=+z.dataset.o;const v=st.rep[q.id]||(st.rep[q.id]=[]);const first=v[i]==null;v[i]=o;save();snd(true);
+    const el=$("#q-"+q.id);el.outerHTML=qHTML(q);const nb=$(`#q-${q.id} [data-qz][data-i="${i}"][data-o="${o}"]`);if(nb){nb.classList.add("pop");nb.focus()}
+    say(first?"Réponse enregistrée. Question suivante !":"Réponse modifiée.");progress(true);return}
+  const a=e.target.closest("[data-add]");if(a){const q=QS.find(x=>x.id===a.dataset.add);const v=st.rep[q.id]||(st.rep[q.id]=[]);while(v.length<tRows(q).length)v.push([]);v.push([]);save();renderMission();return}
+  const rm=e.target.closest("[data-rmimg]");if(rm){delete st.rep[rm.dataset.rmimg];save();renderMission();progress(false);return}
+  if(e.target.closest("#pdf"))exportEleve();
+});
+view.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.id){st[t.dataset.id]=t.value;save();return}
+  if(t.dataset.b){st.rep[t.dataset.b]=t.value;save();return}
+  if(t.dataset.ae){st.rep["ae_"+t.dataset.ae]=+t.value;save();return}
+  if(t.dataset.cp){st.rep["cp_"+t.dataset.cp]=+t.value;save();return}
+  if(t.dataset.tw){const a=st.rep["tw_"+t.dataset.tw]||(st.rep["tw_"+t.dataset.tw]=[]);a[+t.dataset.i]=t.checked;save();if(t.checked)say("Étape cochée. On enchaîne.");return}
+  const id=t.dataset.q;if(!id)return;const q=QS.find(x=>x.id===id);
+  if(q.type==="texte")st.rep[id]=t.value;
+  else if(q.type==="champs"){const a=st.rep[id]||(st.rep[id]=[]);a[+t.dataset.i]=t.value}
+  else if(q.type==="table"){const a=st.rep[id]||(st.rep[id]=[]);const r=+t.dataset.r;while(a.length<=r)a.push([]);a[r]=a[r]||[];a[r][+t.dataset.c]=t.value}
+  save();progress(false);
+});
+view.addEventListener("change",e=>{
+  const f=e.target.closest("[data-img]");
+  if(f&&f.files[0]){const id=f.dataset.img;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);st.rep[id]=c.toDataURL("image/jpeg",.75);save();renderMission();progress(true)};im.onerror=()=>toast("Image illisible, essaie un fichier JPG ou PNG.");im.src=rd.result};rd.readAsDataURL(f.files[0]);return}
+  if(e.target.closest("[data-q]"))progress(true);
+});
+
+let lastDone=SQ.filter(q=>done(q)).length,mDone=MS.map(m=>m.qs.filter(q=>q.type!=="prof"&&q.pts>0).every(q=>done(q)));
+function progress(react){
+  const n=SQ.filter(q=>done(q)).length,pct=SQ.length?n/SQ.length*100:0;
+  $("#xp-i").style.width=pct+"%";$("#xp-b").textContent=`${n} / ${SQ.length} activités terminées`;
+  document.querySelector(".xp").setAttribute("aria-valuenow",Math.round(pct));
+  const rk=[...RANKS].reverse().find(r=>pct>=r[0])[1];const rkEl=$("#rk");if(rkEl.textContent!==rk&&react){toast("Nouveau statut : "+rk+" !");confetti(120);snd(true)}rkEl.textContent=rk;$("#pc").textContent=Math.round(pct);
+  const md=MS.map(m=>{const a=m.qs.filter(q=>q.type!=="prof"&&q.pts>0);return [a.filter(q=>done(q)).length,a.length]});
+  $("#tk").innerHTML=MS.map((m,i)=>`<div class="tl ${md[i][0]?"":"no"}"><span>Mission ${m.id}</span><span></span><span>${md[i][0]===md[i][1]?"🏅":md[i][0]+"/"+md[i][1]}</span></div>`).join("");
+  $("#tk-t").textContent=Math.round(pct)+" %";
+  const nd=md.map(x=>x[0]===x[1]);
+  $("#medals").innerHTML=MS.map((m,i)=>`<span class="med ${nd[i]?"on":""}" title="Mission ${m.id}${nd[i]?" : terminée":""}">${nd[i]?"🏅":m.id}</span>`).join("");
+  if(react){
+    const ni=nd.findIndex((v,i)=>v&&!mDone[i]);
+    if(n===SQ.length&&lastDone<SQ.length){confetti(220);say("Dossier complet : tu es une LÉGENDE ! Fais ton bilan puis dépose ton PDF 🚀");toast("Les 9 missions sont terminées !")}
+    else if(ni>=0){confetti(90);toast(`Mission ${MS[ni].id} validée ! Médaille débloquée 🏅`);say("Mission validée. Le coach est fier de toi !");snd(true)}
+    else if(n>lastDone)say(JOKES[Math.random()*JOKES.length|0]);
+    lastDone=n;mDone=nd;
+  }
+  const f=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#tabs");if(!f)renderTabs();
+}
+
+/* documents */
+const dr=$("#drawer");
+function openRes(id){
+  const d=DOCS[id];if(!d)return;
+  $("#d-t").textContent=d.t;$("#d-b").innerHTML=(d.f?`<p>${FICT}</p>`:"")+d.h;
+  $("#d-l").innerHTML=DORD.map(k=>`<button class="chip ${k===id?"on":""}" data-res="${k}">${esc(DOCS[k].t.split(" – ")[0])}</button>`).join("");
+  dr.classList.add("open");dr.setAttribute("aria-hidden","false");$("#d-b").scrollTop=0;
+}
+const closeRes=()=>{dr.classList.remove("open");dr.setAttribute("aria-hidden","true")};
+$("#d-l").addEventListener("click",e=>{const r=e.target.closest("[data-res]");if(r)openRes(r.dataset.res)});
+$("#d-x").addEventListener("click",closeRes);
+$("#fab").addEventListener("click",()=>{const m=V.t==="m"?MS[V.m]:null;openRes(m?m.docs[0]:"A")});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeRes();$("#mod").classList.remove("on")}});
+
+/* ===================== PDF ===================== */
+const clean=s=>String(s??"").replace(/[‘’ʼ]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[  ]/g," ").replace(/→/g,"->").replace(/✔/g,"OK").replace(/✘/g,"X").replace(/−/g,"-").replace(/×/g,"x").replace(/\t/g,"  ").replace(/\r/g,"").replace(/[^\n\x20-\x7E\xA0-\xFF€œŒ]/g,"");
+function wrap(text,font,size,w){
+  const out=[];
+  for(const para of clean(text).split("\n")){
+    if(!para.trim()){out.push("");continue}
+    let line="";
+    for(let word of para.split(/ +/)){
+      while(font.widthOfTextAtSize(word,size)>w){let k=word.length;while(k>1&&font.widthOfTextAtSize(word.slice(0,k),size)>w)k--;if(line){out.push(line);line=""}out.push(word.slice(0,k));word=word.slice(k)}
+      const t=line?line+" "+word:word;
+      if(font.widthOfTextAtSize(t,size)>w){out.push(line);line=word}else line=t;
+    }
+    out.push(line);
+  }
+  return out;
+}
+const hx=h=>PDFLib.rgb(parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255);
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(s)));
+const fname=s=>clean(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9-]+/g,"_").replace(/^_|_$/g,"");
+async function writer(){
+  const {PDFDocument,StandardFonts}=PDFLib;const doc=await PDFDocument.create();
+  const f=await doc.embedFont(StandardFonts.Helvetica),fb=await doc.embedFont(StandardFonts.HelveticaBold);
+  const M=46,W=503,o={doc,f,fb,M,W,page:null,y:0};
+  o.np=()=>{o.page=doc.addPage([595,842]);o.y=842-M};
+  o.need=h=>{if(o.y-h<M+16)o.np()};
+  o.write=(t,{font=f,size=10.5,color="#1b1a33",x=M,w=W,gap=3.5}={})=>{for(const l of wrap(t,font,size,w)){o.need(size+gap);if(l)o.page.drawText(l,{x,y:o.y-size,size,font,color:hx(color)});o.y-=size+gap}};
+  o.band=(title,sub)=>{o.np();o.page.drawRectangle({x:0,y:842-86,width:595,height:86,color:hx("#3dff8b")});o.page.drawRectangle({x:0,y:842-12,width:595,height:12,color:hx("#0d0d0e")});o.y=842-28;o.write(title,{font:fb,size:16});o.write(sub,{size:9.5});o.y=842-102};
+  o.table=(cols,rows)=>{
+    const n=cols.length,cw=W/n,fs=8.5,lh=10.5;
+    const row=(cells,head)=>{const ls=cells.map(c=>wrap(c||"",head?fb:f,fs,cw-8));const h=Math.max(...ls.map(l=>l.length))*lh+8;o.need(h);
+      cells.forEach((c,i)=>{const x=M+i*cw;o.page.drawRectangle({x,y:o.y-h,width:cw,height:h,borderColor:hx("#999999"),borderWidth:.6,color:head?hx("#f1ead6"):undefined});ls[i].forEach((l,j)=>{if(l)o.page.drawText(l,{x:x+4,y:o.y-4-fs-(j*lh),size:fs,font:head?fb:f,color:hx("#1b1a33")})})});o.y-=h};
+    row(cols,1);rows.forEach(r=>row(r,0));o.y-=6;
+  };
+  o.img=async(dataUrl)=>{try{const bin=atob(dataUrl.split(",")[1]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const im=await doc.embedJpg(u);const s=Math.min(W/im.width,330/im.height,1);o.need(im.height*s+8);o.page.drawImage(im,{x:M,y:o.y-im.height*s,width:im.width*s,height:im.height*s});o.y-=im.height*s+8}catch(e){o.write("(image non lisible)",{size:9,color:"#999999"})}};
+  o.foot=label=>doc.getPages().forEach((p,i,a)=>p.drawText(clean(`${label} - page ${i+1}/${a.length}`),{x:M,y:22,size:8,font:f,color:hx("#5c5975")}));
+  return o;
+}
+function tableCells(q,rep){const v=rep[q.id]||[];return tRows(q,rep).map((row,r)=>row.map((cell,c)=>cell!=null?cell:(((v[r]||[])[c])||"")))}
+async function exportEleve(){
+  if(!st.nom.trim()||!st.prenom.trim()){toast("Remplis d'abord ton nom et ton prénom dans l'onglet Accueil !");go({t:"acc"});return}
+  if(!window.PDFLib){toast("Connexion internet nécessaire pour créer le PDF.");return}
+  const b=$("#pdf");b.disabled=true;b.textContent="Création du PDF…";
+  try{
+    const o=await writer();const today=new Date().toLocaleDateString("fr-FR");
+    const dd=st.date?new Date(st.date+"T12:00").toLocaleDateString("fr-FR"):"";
+    o.band(CFG.titre,`${CFG.sous} - ${st.prenom} ${st.nom.toUpperCase()} - début du scénario : ${dd||"-"} - PDF du ${today}`);
+    for(const p of POLES){
+      o.need(60);o.y-=4;o.page.drawRectangle({x:o.M,y:o.y-20,width:o.W,height:20,color:hx(p.c)});o.page.drawText(clean(p.nom),{x:o.M+8,y:o.y-14,size:12,font:o.fb,color:hx("#ffffff")});o.y-=28;
+      for(const m of p.missions){
+        o.need(40);o.write(`Mission ${m.id} - ${m.t}  (${m.comp})`,{font:o.fb,size:12,color:"#111113"});o.y-=2;
+        for(const q of m.qs){
+          if(q.type==="prof")continue;
+          o.need(40);o.write(q.t,{font:o.fb,size:10});o.y-=1;
+          const v=st.rep[q.id];
+          if(q.type==="table")o.table(q.cols,tableCells(q,st.rep));
+          else if(q.type==="champs")q.fields.forEach((f,i)=>o.write(`${f.l} : ${((v||[])[i])||"-"}`,{x:o.M+10,w:o.W-10}));
+          else if(q.type==="quiz"){const a=v||[];q.items.forEach((it,i)=>{const c=a[i];o.write(`${i+1}. ${it.q}`,{x:o.M+10,w:o.W-10,size:9.5});o.write(c==null?"   (pas de réponse)":`   Ma réponse : ${it.o[c]}`,{x:o.M+10,w:o.W-10,size:9.5,color:c==null?"#999999":"#1b1a33"})})}
+          else if(q.type==="image"){if(v)await o.img(v);else o.write("(pas d'image)",{x:o.M+10,size:9.5,color:"#999999"})}
+          else o.write(String(v||"").trim()||"(pas de réponse)",{x:o.M+10,w:o.W-10,color:v&&String(v).trim()?"#1b1a33":"#999999"});
+          o.y-=6;
+        }
+      }
+    }
+    o.need(60);o.write("Mon auto-évaluation",{font:o.fb,size:13,color:"#111113"});
+    o.table(["Compétence","Je suis capable de...","Mon niveau"],Object.keys(COMP).map(k=>[k+" "+COMPT[k],COMP[k],st.rep["ae_"+k]!=null?AE[st.rep["ae_"+k]]:"-"]));
+    o.table(["Comportement professionnel","Ma réponse"],COMPORT.map((c,i)=>[c,st.rep["cp_"+i]!=null?FREQ[st.rep["cp_"+i]]:"-"]));
+    o.write("Mon bilan",{font:o.fb,size:12,color:"#111113"});
+    BILAN.forEach(([k,l])=>{o.write(l+" :",{font:o.fb,size:10});o.write(st.rep[k]||"-",{x:o.M+10,w:o.W-10});o.y-=4});
+    o.foot(`${st.prenom} ${st.nom.toUpperCase()} - ${CFG.titre} - ${CFG.classe}`);
+    o.doc.setTitle(clean(`${CFG.titre} - ${st.prenom} ${st.nom}`));o.doc.setAuthor(clean(`${st.prenom} ${st.nom}`));
+    const rep={};Object.keys(st.rep).forEach(k=>{const q=QS.find(x=>x.id===k);if(q&&q.type==="image")rep[k]=st.rep[k]?"[image]":"";else if(!k.startsWith("tw_"))rep[k]=st.rep[k]});
+    o.doc.setSubject("MCVDATA:"+b64e(JSON.stringify({v:2,act:CFG.id,nom:st.nom.trim(),prenom:st.prenom.trim(),classe:CFG.classe,date:today,debut:dd,rep})));
+    const bytes=await o.doc.save();
+    const ok=await saveFile(`${fname(st.nom.toUpperCase())}_${fname(st.prenom)}_${CFG.court}.pdf`,bytes,"application/pdf");
+    if(ok){toast("PDF prêt ! Maintenant, dépose-le sur le nuage ☁️");say("PDF prêt. Plus qu'à le déposer sur le nuage !");confetti(80)}
+  }catch(err){console.error(err);toast("Oups, le PDF n'a pas pu être créé. Réessaie.")}
+  b.disabled=false;b.textContent="⬇️ Télécharger mon PDF";
+}
+
+/* ===================== ESPACE ENSEIGNANTE ===================== */
+function sha256(s){const K=[],H=[];let n=2,c=0;const isP=x=>{for(let i=2;i*i<=x;i++)if(x%i===0)return false;return true};const fr=x=>((x-(x|0))*4294967296)|0;while(c<64){if(isP(n)){if(c<8)H[c]=fr(Math.pow(n,1/2));K[c]=fr(Math.pow(n,1/3));c++}n++}
+const b=unescape(encodeURIComponent(s)),l=b.length,w=[];for(let i=0;i<l;i++)w[i>>2]|=b.charCodeAt(i)<<((3-i%4)*8);w[l>>2]|=0x80<<((3-l%4)*8);const N=((l+8)>>6)*16+16;w[N-1]=l*8;for(let i=0;i<N;i++)w[i]=w[i]|0;
+const r=(x,y)=>(x>>>y)|(x<<(32-y));for(let j=0;j<N;j+=16){const W=w.slice(j,j+16);let [a,bb,cc,d,e,f,g,h]=H;for(let i=0;i<64;i++){if(i>15){const x=W[i-15],y=W[i-2];W[i]=(W[i-16]+(r(x,7)^r(x,18)^(x>>>3))+W[i-7]+(r(y,17)^r(y,19)^(y>>>10)))|0}
+const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+W[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&cc)^(bb&cc)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=cc;cc=bb;bb=a;a=(t1+t2)|0}
+[a,bb,cc,d,e,f,g,h].forEach((v,i)=>H[i]=(H[i]+v)|0)}return H.map(v=>(v>>>0).toString(16).padStart(8,"0")).join("")}
+
+let T=load(PKEY,{el:{},sel:null});const BYTES={};
+const saveT=()=>store(PKEY,T);
+const GQ=QS.filter(q=>q.pts>0);
+$("#leg").innerHTML=NIV.map((n,i)=>`<span class="pill" style="background:${n.c}">${n.nom} · ${n.cp} · ${i===0?"0 à 9,5":i===3?"16 et +":fmt(n.min)+" à "+fmt(NIV[i+1].min-.5)}</span>`).join("")+`<span class="pill" style="background:${NE.c}">NE · Bleu</span>`;
+$("#open-prof").addEventListener("click",()=>{$("#mod").classList.add("on");$("#mod-e").hidden=true;$("#mod-i").value="";$("#mod-i").focus()});
+$("#mod-x").addEventListener("click",()=>$("#mod").classList.remove("on"));
+$("#mod-f").addEventListener("submit",e=>{e.preventDefault();if(sha256($("#mod-i").value.trim().toUpperCase())===CFG.codeHash){$("#mod").classList.remove("on");showProf(true)}else $("#mod-e").hidden=false});
+$("#back").addEventListener("click",()=>showProf(false));
+function showProf(on){$("#v-el").hidden=on;$("#v-pr").hidden=!on;document.querySelector(".hero").hidden=on;document.querySelector(".ticker").hidden=on;document.querySelector("footer").hidden=on;if(on)renderProf();scrollTo(0,0)}
+function calc(e){
+  let s=0,m=0,g=0;const by={},po=[{s:0,m:0},{s:0,m:0},{s:0,m:0}];
+  GQ.forEach(q=>{const p=e.pts[q.id];if(p==null)return;g++;s+=p;m+=q.pts;po[q.m.pi].s+=p;po[q.m.pi].m+=q.pts;const cs=comps(q);cs.forEach(k=>{const c=by[k]||(by[k]={s:0,m:0});c.s+=p/cs.length;c.m+=q.pts/cs.length})});
+  const cl=Object.keys(COMP).map(k=>{const c=by[k];const sc=c&&c.m?r2(c.s/c.m*20):null;const a=e.d.rep["ae_"+k];return {k,txt:COMP[k],pi:CPOLE(k),sc,n:lvl(sc),ae:a!=null?NIV[a]:null}});
+  const note=m?r2(s/m*20):null;
+  return {note,n:lvl(note),cl,po:po.map(x=>x.m?r2(x.s/x.m*20):null),g,vides:GQ.filter(q=>q.type!=="prof"&&!done(q,e.d.rep)).length};
+}
+function propose(c){
+  if(c.note==null)return "";
+  const T0={Expert:"Excellent travail sur ce scénario : les compétences visées sont maîtrisées et transférables.",Averti:"Bon travail : les compétences visées sont globalement acquises.","Débrouillé":"Travail correct mais encore fragile : certaines compétences sont à consolider.",Novice:"Les compétences visées ne sont pas encore acquises : il faut reprendre les documents ressources et retravailler les missions."};
+  const ev=c.cl.filter(x=>x.sc!=null).sort((a,b)=>b.sc-a.sc);let t=T0[c.n.nom];
+  const best=ev.filter(x=>x.sc>=16).slice(0,2),weak=ev.filter(x=>x.sc<10).slice(-2);
+  if(best.length)t+=` Points forts : ${best.map(x=>x.k+" ("+x.txt+")").join(" ; ")}.`;
+  if(weak.length)t+=` À retravailler avant le prochain scénario : ${weak.map(x=>x.k+" ("+x.txt+")").join(" ; ")}.`;
+  if(c.vides)t+=` ${c.vides} annexe${c.vides>1?"s":""} non complétée${c.vides>1?"s":""}.`;
+  return t;
+}
+function prefill(e){GQ.forEach(q=>{if(q.type==="prof"||e.pts[q.id]!=null)return;if(q.type==="quiz"){e.pts[q.id]=r2(q.pts*qzOK(q,e.d.rep)/q.items.length);return}if(!done(q,e.d.rep))e.pts[q.id]=0})}
+async function importer(files){
+  if(!window.PDFLib){toast("Connexion internet nécessaire.");return}
+  let ok=0,bad=0;
+  for(const f of files){
+    try{const buf=new Uint8Array(await f.arrayBuffer());const doc=await PDFLib.PDFDocument.load(buf.slice(0),{updateMetadata:false});const s=doc.getSubject()||"";
+      if(!s.startsWith("MCVDATA:")){bad++;continue}
+      const d=JSON.parse(b64d(s.slice(8)));if(d.act!==CFG.id){bad++;continue}
+      const k=[d.nom,d.prenom].join("|").toUpperCase();
+      BYTES[k]=buf;T.el[k]=T.el[k]?Object.assign(T.el[k],{d}):{d,pts:{},app:"",auto:true};prefill(T.el[k]);T.sel=k;ok++;
+    }catch(err){bad++}
+  }
+  saveT();renderProf();toast(`${ok} copie${ok>1?"s":""} importée${ok>1?"s":""}${bad?` · ${bad} fichier${bad>1?"s":""} non reconnu${bad>1?"s":""}`:""}`);
+}
+const drop=$("#drop");
+$("#fin").addEventListener("change",e=>{importer([...e.target.files]);e.target.value=""});
+["dragover","dragenter"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("hov")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove("hov")));
+drop.addEventListener("drop",e=>{e.preventDefault();importer([...e.dataTransfer.files].filter(f=>/pdf$/i.test(f.name)||f.type==="application/pdf"))});
+const keys=()=>Object.keys(T.el).sort((a,b)=>a.localeCompare(b,"fr"));
+function renderProf(){
+  const ks=keys();
+  $("#lst").innerHTML=ks.length?ks.map(k=>{const e=T.el[k],c=calc(e);return `<button data-k="${esc(k)}" aria-current="${k===T.sel}"><span>${esc(e.d.nom.toUpperCase())} ${esc(e.d.prenom)}<br><small class="muted">PDF du ${esc(e.d.date)}</small></span><span class="pill" style="background:${c.n.c}">${c.note==null?"–":fmt(c.note)}</span></button>`}).join(""):`<p class="muted">Aucune copie pour l'instant.</p>`;
+  if(!T.el[T.sel])T.sel=ks[0]||null;
+  renderDet();
+}
+$("#lst").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;T.sel=b.dataset.k;saveT();renderProf()});
+function sumHTML(e){
+  const c=calc(e);if(e.auto)e.app=propose(c);
+  return `<div class="sum"><div class="big" style="background:${c.n.c}"><b>${c.note==null?"–":fmt(c.note)}</b>/20<br><span>${c.n.nom} · ${c.n.cp}</span><p style="margin:8px 0 0;font-size:13px">${c.g} / ${GQ.length} éléments notés</p></div>
+  <div><div class="cr crh"><span>Compétence</span><span class="sc">Score</span><span>Proposition</span><span class="ael">Auto-éval élève</span></div>
+  ${POLES.map((p,pi)=>`<h4 class="ph3"><span>${esc(p.nom)}</span><span class="pill" style="background:${lvl(c.po[pi]).c}">${c.po[pi]==null?"NE":fmt(c.po[pi])+"/20"}</span></h4>`+c.cl.filter(x=>x.pi===pi).map(x=>`<div class="cr"><span title="${esc(x.txt)}"><strong>${x.k} ${esc(COMPT[x.k])}</strong> – ${esc(x.txt)}</span><span class="sc">${x.sc==null?"–":fmt(x.sc)}</span><span class="pill" style="background:${x.n.c}">${x.n.nom}</span><span class="ael">${x.ae?`<span class="pill" style="background:${x.ae.c};opacity:.75">${x.ae.nom}</span>`:'<span class="muted" style="font-size:12px">–</span>'}</span></div>`).join("")).join("")}</div></div>`;
+}
+function ansHTML(q,rep){
+  const v=rep[q.id];if(q.type==="prof")return `<div class="ans vide">Évalué en classe.</div>`;
+  if(q.type!=="quiz"&&!done(q,rep))return `<div class="ans vide">Pas de réponse</div>`;
+  if(q.type==="table")return `<div class="ans"><table><tr>${q.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${tableCells(q,rep).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  if(q.type==="champs")return `<div class="ans">${q.fields.map((f,i)=>`<strong>${esc(f.l)} :</strong> ${esc((v||[])[i]||"–")}`).join("\n")}</div>`;
+  if(q.type==="image")return `<div class="ans">Image jointe : visible dans la copie PDF de l'élève.</div>`;
+  if(q.type==="quiz")return `<div class="ans">${q.items.map((it,i)=>{const c=(v||[])[i];return `${c==null?"–":c===it.a?"✔":"✘"} ${esc(it.q)} → ${c==null?"pas de réponse":esc(it.o[c])}`}).join("\n")}\n<strong>Score : ${qzOK(q,rep)} / ${q.items.length} (points pré-remplis automatiquement)</strong></div>`;
+  return `<div class="ans">${esc(v)}</div>`;
+}
+function renderDet(){
+  const e=T.el[T.sel];
+  if(!e){$("#det").innerHTML=`<section class="card"><h2>Comment ça marche</h2><div class="steps"><div class="step"><p>Sur le nuage, télécharge les PDF déposés par les élèves.</p></div><div class="step"><p>Glisse-les dans la zone ci-dessus : toutes les annexes s'affichent, mission par mission, avec des repères de correction pour les calculs et les relevés.</p></div><div class="step"><p>Attribue les points : la note /20, le niveau par pôle et par compétence (couleurs Cpro), l'auto-évaluation de l'élève et une proposition d'appréciation se mettent à jour.</p></div></div></section>`;return}
+  $("#det").innerHTML=`<section class="card"><h2>${esc(e.d.prenom)} ${esc(e.d.nom.toUpperCase())} <small class="muted">· ${esc(CFG.classe)} · début : ${esc(e.d.debut||"–")} · PDF du ${esc(e.d.date)}</small></h2>
+  <div id="sum">${sumHTML(e)}</div>
+  <label class="f" style="display:block;margin-top:14px"><span>Appréciation (proposition modifiable)</span><textarea id="app">${esc(e.app)}</textarea></label>
+  <div class="nav" style="margin-top:12px"><button class="btn alt" id="reprop">↻ Nouvelle proposition</button><button class="btn go" id="epdf">⬇️ PDF évaluation${BYTES[T.sel]?" + copie":""}</button></div>
+  ${BYTES[T.sel]?"":`<p class="muted" style="font-size:14px">Pour joindre la copie de l'élève au PDF d'évaluation, réimporte son fichier.</p>`}</section>
+  ${MS.map(m=>`<section class="card"><h2>Mission ${m.id} – ${esc(m.t)}</h2>${m.qs.filter(q=>q.pts>0).map(q=>{const p=e.pts[q.id];
+    return `<div class="pq"><div><strong>${esc(q.t)}</strong><br><small class="muted">${comps(q).join(" · ")}</small>${ansHTML(q,e.d.rep)}${q.rep?`<div class="repere"><strong>Repère de correction (à vérifier) :</strong> ${esc(q.rep)}</div>`:""}</div>
+    <div><div class="pin"><input type="number" min="0" max="${q.pts}" step="0.5" data-p="${q.id}" value="${p==null?"":p}" aria-label="Points"><span>/ ${fmt(q.pts)}</span></div>
+    <div class="pin" style="margin-top:6px"><button data-set="${q.id}" data-v="0">0</button><button data-set="${q.id}" data-v="${q.pts/2}">½</button><button data-set="${q.id}" data-v="${q.pts}">Max</button></div></div></div>`}).join("")}</section>`).join("")}`;
+}
+function setPts(id,val){const e=T.el[T.sel],q=QS.find(x=>x.id===id);if(val===""||val==null||isNaN(val))delete e.pts[id];else e.pts[id]=Math.max(0,Math.min(q.pts,r2(+val)));$("#sum").innerHTML=sumHTML(e);if(e.auto)$("#app").value=e.app;saveT();
+  const b=$(`#lst [data-k="${CSS.escape(T.sel)}"] .pill`);if(b){const c=calc(e);b.textContent=c.note==null?"–":fmt(c.note);b.style.background=c.n.c}}
+$("#det").addEventListener("input",e=>{const i=e.target.closest("[data-p]");if(i){setPts(i.dataset.p,i.value);return}if(e.target.id==="app"){const s=T.el[T.sel];s.app=e.target.value;s.auto=false;saveT()}});
+$("#det").addEventListener("click",ev=>{
+  const s=ev.target.closest("[data-set]");if(s){setPts(s.dataset.set,s.dataset.v);const inp=$(`[data-p="${s.dataset.set}"]`);if(inp)inp.value=T.el[T.sel].pts[s.dataset.set];return}
+  if(ev.target.closest("#reprop")){const e=T.el[T.sel];e.auto=true;$("#sum").innerHTML=sumHTML(e);$("#app").value=e.app;saveT();return}
+  if(ev.target.closest("#epdf"))exportEval();
+});
+async function exportEval(){
+  const e=T.el[T.sel],c=calc(e),d=e.d;if(!window.PDFLib)return;
+  try{
+    const o=await writer();
+    o.band("Fiche d'évaluation - "+CFG.titre,`${CFG.sous} - ${d.prenom} ${d.nom.toUpperCase()} - copie du ${d.date}`);
+    o.page.drawRectangle({x:o.M,y:o.y-70,width:170,height:70,color:hx(c.n.c)});
+    o.page.drawText(clean(c.note==null?"-":fmt(c.note)+" / 20"),{x:o.M+14,y:o.y-36,size:24,font:o.fb,color:hx("#ffffff")});
+    o.page.drawText(clean(`${c.n.nom} (${c.n.cp})`),{x:o.M+14,y:o.y-58,size:11,font:o.fb,color:hx("#ffffff")});
+    POLES.forEach((p,pi)=>{const n=lvl(c.po[pi]);o.page.drawRectangle({x:o.M+190,y:o.y-16-pi*20,width:12,height:12,color:hx(n.c)});o.page.drawText(clean(`${p.nom} : ${c.po[pi]==null?"NE":fmt(c.po[pi])+"/20"} - ${n.nom}`),{x:o.M+208,y:o.y-14-pi*20,size:9.5,font:o.f,color:hx("#1b1a33")})});
+    o.y-=86;o.write("Évaluation par compétences (proposition enseignante / auto-évaluation élève)",{font:o.fb,size:12,color:"#111113"});o.y-=2;
+    c.cl.forEach(x=>{o.need(24);o.page.drawRectangle({x:o.M,y:o.y-12,width:11,height:11,color:hx(x.n.c)});
+      const y0=o.y;o.write(`${x.k} ${COMPT[x.k]} - ${x.txt}`,{x:o.M+18,w:290,size:9});const y1=o.y;
+      o.page.drawText(clean(x.sc==null?"-":fmt(x.sc)+"/20"),{x:o.M+318,y:y0-10,size:9,font:o.fb,color:hx("#1b1a33")});
+      o.page.drawText(clean(`${x.n.nom} (${x.n.cp})`),{x:o.M+365,y:y0-10,size:9,font:o.f,color:hx("#1b1a33")});
+      o.page.drawText(clean(x.ae?"Élève : "+x.ae.nom:"Élève : -"),{x:o.M+440,y:y0-10,size:8,font:o.f,color:hx("#5c5975")});o.y=Math.min(y1,y0-14)-3});
+    o.y-=6;o.write("Appréciation",{font:o.fb,size:12,color:"#111113"});o.write(e.app||"-",{size:10});
+    o.y-=6;o.write("Détail des points",{font:o.fb,size:12,color:"#111113"});
+    o.table(["Mission","Élément","Compétence","Points"],GQ.map(q=>[q.m.id,q.t,comps(q).join(", "),(e.pts[q.id]==null?"non noté":fmt(e.pts[q.id]))+" / "+fmt(q.pts)]));
+    o.write("Échelle : Novice 0 à 9,5 (rouge) - Débrouillé 10 à 13 (orange) - Averti 13,5 à 15,5 (vert clair) - Expert 16 et + (vert foncé) - NE non évalué (bleu).",{size:8,color:"#5c5975"});
+    if(BYTES[T.sel]){const src=await PDFLib.PDFDocument.load(BYTES[T.sel].slice(0));const pg=await o.doc.copyPages(src,src.getPageIndices());pg.forEach(p=>o.doc.addPage(p))}
+    o.doc.setTitle(clean(`Évaluation ${d.prenom} ${d.nom}`));
+    const bytes=await o.doc.save();
+    if(await saveFile(`EVAL_${fname(d.nom.toUpperCase())}_${fname(d.prenom)}_${CFG.court}.pdf`,bytes,"application/pdf"))toast("PDF d'évaluation prêt.");
+  }catch(err){console.error(err);toast("Le PDF d'évaluation n'a pas pu être créé.")}
+}
+$("#csv").addEventListener("click",async()=>{
+  const ks=keys();if(!ks.length){toast("Importe d'abord des copies.");return}
+  const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
+  const rows=[["Nom","Prénom","Note /20","Niveau","Couleur Cpro",...POLES.map(p=>p.court+" /20"),...Object.keys(COMP).flatMap(k=>[k+" "+COMPT[k]+" /20",k+" niveau",k+" auto-éval"]),"Appréciation"].map(q).join(";")];
+  ks.forEach(k=>{const e=T.el[k],c=calc(e);rows.push([e.d.nom.toUpperCase(),e.d.prenom,c.note==null?"":fmt(c.note),c.n.nom,c.n.cp,...c.po.map(x=>x==null?"":fmt(x)),...c.cl.flatMap(x=>[x.sc==null?"":fmt(x.sc),x.n.nom,x.ae?x.ae.nom:""]),e.app].map(q).join(";"))});
+  if(await saveFile(`evaluations_${CFG.court}_CAP_EPC.csv`,"﻿"+rows.join("\r\n"),"text/csv"))toast("Tableau de la classe exporté.");
+});
+
+renderTabs();render();progress(false);
+}
+
+</script>
+</body>
+</html>
